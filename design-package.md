@@ -1437,3 +1437,9 @@ At the owner's request, the button goes back to its original place in `.walk-ui`
 - **Strutture tile (`site.css`).** The kicker, title and side label are no longer teal: they inherit the light sand (#F3EEE7) of the Piazzole tile. The teal glow in the top corner and the teal hairline are removed, on desktop and phone, so the two tiles share the same dark backdrop. `--warm-line` is removed; `--warm` stays for the ticks and the three name pills.
 - **"Scopri le strutture" (`index.html`).** The + icon is removed, and with it the rotated × in "Chiudi"; the pill gets even 18 px padding. "Scopri le piazzole" keeps its +.
 - **Checked.** Italian and English at 1440 px and 390 px: same colours on both tiles, no glow or hairline, no icon in the Strutture pill, "Chiudi" when the panel is open. No script errors.
+
+### Rev 155: no "Scorri o tocca qui" bubble
+- **Owner's request.** Remove the "Scorri o tocca qui" bubble above the opening's "Scopri il camping" pill.
+- **Removed.** The `.hint` span in `index.html` (and "Scroll or tap here" in English, `tools/en-testi.mjs`), and its `.end-cue .hint` rules in `site.css`, desktop and phone.
+- **Kept.** The "Scopri il camping" pill and its pulse after a few idle seconds (`.nudge`).
+- **Checked.** Italian and English at 1440 px, after the idle wait: the pill pulses, no bubble. No script errors.

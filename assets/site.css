@@ -133,6 +133,9 @@ p{margin:0 0 14px}
 /* "Richiedi disponibilità" is long: on phones the header keeps the logo mark and drops the name, so the button stays on one line (rev 130) */
 @media (max-width:460px){.brand .name{display:none}}
 .nav .btn-sm{white-space:nowrap}
+/* rev 158: while the opening's third step shows its own "Richiedi disponibilità", the nav's one fades out (it keeps its place); back once the nav turns solid */
+.nav .btn-sm{transition:background-color .35s var(--ease-out),transform .35s var(--ease-out),box-shadow .35s var(--ease-out),opacity .4s var(--ease-out),visibility 0s}
+.hero-end .nav:not(.solid) .btn-sm{opacity:0;visibility:hidden;pointer-events:none;transition:background-color .35s var(--ease-out),transform .35s var(--ease-out),box-shadow .35s var(--ease-out),opacity .4s var(--ease-out),visibility 0s .4s}
 
 /* ---------- hero (home page only) ---------- */
 .hero{position:relative;height:420vh;background:var(--night)}

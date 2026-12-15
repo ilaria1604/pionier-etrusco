@@ -372,22 +372,17 @@ p{margin:0 0 14px}
 .duo .unit .body{flex:none}
 /* ---------- premium look for the fixed accommodation (rev 101): deep pine, the warm terracotta of the hero words, terracotta buttons; the pitches stay light and natural ---------- */
 .duo{--warm:var(--accent-on-dark);--warm-ink:#2B1B12}
-/* both blocks: a pill button under the text; the round + only shows on the narrow strip */
-.st-cta{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;margin-top:10px;padding:10px 14px 10px 18px;border-radius:999px;background:var(--panel);color:var(--text-primary);font-weight:600;font-size:15px;line-height:1.2;transition:transform .45s var(--ease-out),background-color .35s var(--ease-out),color .35s var(--ease-out),box-shadow .45s var(--ease-out)}
-.st-cta svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;transition:transform .5s var(--ease-out)}
+/* both blocks: a pill button under the text, words only (rev 155: no icon); the round + only shows on the narrow strip */
+.st-cta{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;margin-top:10px;padding:10px 18px;border-radius:999px;background:var(--panel);color:var(--text-primary);font-weight:600;font-size:15px;line-height:1.2;transition:transform .45s var(--ease-out),background-color .35s var(--ease-out),color .35s var(--ease-out),box-shadow .45s var(--ease-out)}
 .st-close{display:none}
 .duo-tile[aria-expanded=true] .st-open{display:none}
 .duo-tile[aria-expanded=true] .st-close{display:inline}
-.duo-tile[aria-expanded=true] .st-cta svg{transform:rotate(45deg)}
 .duo-tile:hover .st-cta{transform:translateY(-2px)}
 .duo-tile[data-side=p]:hover .st-cta{background:var(--btn);color:var(--on-btn)}
 .st-btn{opacity:0;transition:opacity .35s var(--ease-out),transform .5s var(--ease-out),background-color .35s var(--ease-out)}
 .duo.p-open .duo-tile[data-side=s] .st-btn,.duo.s-open .duo-tile[data-side=p] .st-btn{opacity:1;transition-delay:.3s}
 /* rev 154: the Strutture tile is coloured like the Piazzole one: light sand kicker, title and side label, no teal glow or hairline */
-.duo-tile .st-title{text-shadow:0 2px 20px rgba(12,19,16,.6)}
-/* rev 154: "Scopri le strutture" has no icon, so its padding is even */
-.duo-tile[data-side=s] .st-cta{padding-inline:18px}
-/* rev 145: the Strutture buttons react like every other CTA: intense verde acqua with white text */
+.duo-tile .st-title{text-shadow:0 2px 20px rgba(12,19,16,.6)}/* rev 145: the Strutture buttons react like every other CTA: intense verde acqua with white text */
 .duo-tile[data-side=s]:hover .st-cta{background:var(--btn);color:var(--on-btn)}
 /* the accommodation panel: a deep pine box with the same warm light; dark cards with warm prices and arrows */
 /* rev 144: light sand behind the three structures, so the photos stand out (owner's choice among four options) */

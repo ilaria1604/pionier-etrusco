@@ -1443,3 +1443,8 @@ At the owner's request, the button goes back to its original place in `.walk-ui`
 - **Removed.** The `.hint` span in `index.html` (and "Scroll or tap here" in English, `tools/en-testi.mjs`), and its `.end-cue .hint` rules in `site.css`, desktop and phone.
 - **Kept.** The "Scopri il camping" pill and its pulse after a few idle seconds (`.nudge`).
 - **Checked.** Italian and English at 1440 px, after the idle wait: the pill pulses, no bubble. No script errors.
+
+### Rev 156: no icon in "Scopri le piazzole"
+- **Owner's request.** Remove the + icon from "Scopri le piazzole", as in "Scopri le strutture" (rev 154).
+- **Changed.** The icon is removed from `index.html`; both pills are words only. `.st-cta` now has even 18 px padding for both tiles, and the unused `.st-cta svg` rules (including the × rotation on "Chiudi") are removed. The round + on the narrow strip (`.st-btn`) stays.
+- **Checked.** Italian and English at 1440 px and 390 px: no icon in either pill, even padding, "Chiudi" when a panel is open. No script errors.

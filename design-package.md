@@ -1468,3 +1468,9 @@ At the owner's request, the button goes back to its original place in `.walk-ui`
   - below the opening, shown again;
   - scrolling back up, hidden at step 3 and shown again at step 2.
   - No script errors.
+
+### Rev 159: both buttons of the opening's third step secondary
+- **Owner's request.** The two buttons under "Benvenuti al Pionier Etrusco." both secondary.
+- **Changed.** "Richiedi disponibilità" in `.b4` gets `ghost`, like "Le sistemazioni": dark glass, light sand text, light sand border. The sand main-button rules of rev 146 (`.b4 .btn:not(.ghost)`) are removed. The English page is rebuilt.
+- **Kept.** The phone's static opening keeps its filled "Richiedi disponibilità".
+- **Checked.** Italian and English at 1440 px, step 3: two identical ghost buttons. No script errors.

@@ -374,7 +374,7 @@ p{margin:0 0 14px}
 .duo .unit .ph{aspect-ratio:auto;flex:1 1 0;min-height:0}
 .duo .unit .body{flex:none}
 /* ---------- premium look for the fixed accommodation (rev 101): deep pine, the warm terracotta of the hero words, terracotta buttons; the pitches stay light and natural ---------- */
-.duo{--warm:var(--accent-on-dark);--warm-line:rgba(0,170,171,.34);--warm-ink:#2B1B12}
+.duo{--warm:var(--accent-on-dark);--warm-ink:#2B1B12}
 /* both blocks: a pill button under the text; the round + only shows on the narrow strip */
 .st-cta{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;margin-top:10px;padding:10px 14px 10px 18px;border-radius:999px;background:var(--panel);color:var(--text-primary);font-weight:600;font-size:15px;line-height:1.2;transition:transform .45s var(--ease-out),background-color .35s var(--ease-out),color .35s var(--ease-out),box-shadow .45s var(--ease-out)}
 .st-cta svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;transition:transform .5s var(--ease-out)}
@@ -386,14 +386,10 @@ p{margin:0 0 14px}
 .duo-tile[data-side=p]:hover .st-cta{background:var(--btn);color:var(--on-btn)}
 .st-btn{opacity:0;transition:opacity .35s var(--ease-out),transform .5s var(--ease-out),background-color .35s var(--ease-out)}
 .duo.p-open .duo-tile[data-side=s] .st-btn,.duo.s-open .duo-tile[data-side=p] .st-btn{opacity:1;transition-delay:.3s}
-/* the accommodation block: darker pine veil with a warm light from the top corner, a warm hairline, words and button in flat terracotta; on hover the button turns teal like the pitches one (rev 102) */
-/* rev 136: a darker, even backdrop under the text, so the terracotta title reads on every photo */
-.duo-tile[data-side=s]::after{background:radial-gradient(90% 60% at 88% 0%,rgba(0,170,171,.30),rgba(0,170,171,0) 70%),linear-gradient(to top,rgba(12,19,16,.96) 0%,rgba(12,19,16,.88) 46%,rgba(12,19,16,.5) 66%,rgba(12,19,16,.1) 86%)}
+/* rev 154: the Strutture tile is coloured like the Piazzole one: light sand kicker, title and side label, no teal glow or hairline */
 .duo-tile .st-title{text-shadow:0 2px 20px rgba(12,19,16,.6)}
-.duo-tile[data-side=s]::before{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;box-shadow:inset 0 0 0 1px var(--warm-line);pointer-events:none}
-.duo-tile[data-side=s] .st-kicker{color:var(--warm)}
-.duo-tile[data-side=s] .st-title,.duo-tile[data-side=s] .st-vert{color:var(--warm)}
-/* the rentals button is white like the pitches one and turns terracotta on hover (rev 105) */
+/* rev 154: "Scopri le strutture" has no icon, so its padding is even */
+.duo-tile[data-side=s] .st-cta{padding-inline:18px}
 /* rev 145: the Strutture buttons react like every other CTA: intense verde acqua with white text */
 .duo-tile[data-side=s]:hover .st-cta{background:var(--btn);color:var(--on-btn)}
 /* the accommodation panel: a deep pine box with the same warm light; dark cards with warm prices and arrows */
@@ -455,9 +451,7 @@ p{margin:0 0 14px}
 }
 @media (max-width:1060px){
   /* one block under the other: each opens below itself */
-  .duo-tile::after{background:linear-gradient(to top,rgba(12,19,16,.95) 0%,rgba(12,19,16,.86) 56%,rgba(12,19,16,.64) 100%)}
-  .duo-tile[data-side=s]::after{background:radial-gradient(90% 70% at 88% 0%,rgba(0,170,171,.22),rgba(0,170,171,0) 70%),linear-gradient(to top,rgba(12,19,16,.95) 0%,rgba(12,19,16,.86) 56%,rgba(12,19,16,.64) 100%)}
-  .st-btn{display:none}
+  .duo-tile::after{background:linear-gradient(to top,rgba(12,19,16,.95) 0%,rgba(12,19,16,.86) 56%,rgba(12,19,16,.64) 100%)}  .st-btn{display:none}
   .duo-panel[data-side=s] .sp-in{padding-block:0;transition:padding .7s var(--ease-out)}
   .duo.s-open .duo-panel[data-side=s] .sp-in{padding-block:14px}
   .duo{flex-direction:column;height:auto;container-type:normal}

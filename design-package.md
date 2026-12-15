@@ -1431,3 +1431,9 @@ At the owner's request, the button goes back to its original place in `.walk-ui`
   - The camper stop lightbox opens.
   - Booking from the map on the mobile home page lands on the home page form with "Mobile home Premium Comfort" and "Mobile home 121." filled in.
   - Cards at 1440 px and on a 390 px phone. No script errors.
+
+### Rev 154: the Piazzole and Strutture tiles in the same colour
+- **Owner's request.** The two home page tiles in the same colour, "tutto bianco" (the owner chose the light option over verde acqua from a preview). No icon in "Scopri le strutture".
+- **Strutture tile (`site.css`).** The kicker, title and side label are no longer teal: they inherit the light sand (#F3EEE7) of the Piazzole tile. The teal glow in the top corner and the teal hairline are removed, on desktop and phone, so the two tiles share the same dark backdrop. `--warm-line` is removed; `--warm` stays for the ticks and the three name pills.
+- **"Scopri le strutture" (`index.html`).** The + icon is removed, and with it the rotated × in "Chiudi"; the pill gets even 18 px padding. "Scopri le piazzole" keeps its +.
+- **Checked.** Italian and English at 1440 px and 390 px: same colours on both tiles, no glow or hairline, no icon in the Strutture pill, "Chiudi" when the panel is open. No script errors.

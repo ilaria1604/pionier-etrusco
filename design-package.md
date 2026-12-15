@@ -1448,3 +1448,9 @@ At the owner's request, the button goes back to its original place in `.walk-ui`
 - **Owner's request.** Remove the + icon from "Scopri le piazzole", as in "Scopri le strutture" (rev 154).
 - **Changed.** The icon is removed from `index.html`; both pills are words only. `.st-cta` now has even 18 px padding for both tiles, and the unused `.st-cta svg` rules (including the × rotation on "Chiudi") are removed. The round + on the narrow strip (`.st-btn`) stays.
 - **Checked.** Italian and English at 1440 px and 390 px: no icon in either pill, even padding, "Chiudi" when a panel is open. No script errors.
+
+### Rev 157: the opening's words all in light sand
+- **Owner's request.** The words of the opening, as they scroll in, all in the same colour. From a preview (light sand or verde acqua) the owner chose light sand.
+- **Changed (`site.css`).** `.hero-h em` and `.hero-h .w.k` (the split accent words) leave the teal list and take `color:inherit`, the light sand #F3EEE7 of their line. This covers the three scroll steps and the phone's static opening. The accent words keep their italics.
+- **Kept.** The teal italic word in the other headings (sea, cta band, request form, detail page openings).
+- **Checked.** Italian and English at 1440 px and 390 px: one colour in every step and in the static copy, italics kept, the other headings still teal. No script errors.

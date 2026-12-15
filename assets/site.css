@@ -198,14 +198,12 @@ p{margin:0 0 14px}
 @keyframes cue{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
 .stage.video-failed .ring{display:none}
 /* scroll cue: a labelled pill at the bottom centre of every scene; click = next phrase, last scene = next section.
-   After a few idle seconds at the top a small hint appears above it (usability test: nobody scrolled the hero). */
+   After a few idle seconds at the top it pulses (usability test: nobody scrolled the hero).
+   Rev 155: the "Scorri o tocca qui" bubble above it is removed at the owner's request. */
 .end-cue{position:absolute;left:50%;bottom:26px;z-index:3;transform:translateX(-50%);display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 20px 0 26px;border-radius:999px;color:var(--on-night);background:rgba(8,12,10,.62);border:1px solid rgba(243,238,231,.72);backdrop-filter:blur(8px);box-shadow:0 8px 24px -10px rgba(0,0,0,.6);font-weight:600;font-size:17px;text-decoration:none;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .6s var(--ease-out),background-color .3s var(--ease-out),border-color .3s var(--ease-out)}
 .stage.video-ready .end-cue,.stage.video-failed .end-cue{opacity:1;pointer-events:auto}
 .end-cue:hover{background:rgba(0,128,126,.9);border-color:transparent}
 .end-cue svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;animation:cue 2.4s var(--ease-soft) -.6s infinite}
-.end-cue .hint{position:absolute;left:50%;bottom:calc(100% + 14px);transform:translate(-50%,8px);padding:9px 15px;border-radius:12px;background:var(--canvas);color:var(--text-primary);font-size:15px;font-weight:500;box-shadow:0 10px 30px -12px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .6s var(--ease-out),transform .6s var(--ease-out)}
-.end-cue .hint::after{content:"";position:absolute;left:50%;top:100%;margin-left:-7px;border:7px solid transparent;border-top-color:var(--canvas)}
-.end-cue.nudge .hint{opacity:1;transform:translate(-50%,0)}
 .end-cue.nudge{animation:cuering 2.2s var(--ease-soft) infinite}
 @keyframes cuering{0%{box-shadow:0 0 0 0 rgba(166,217,215,.55),0 8px 24px -10px rgba(0,0,0,.6)}70%,100%{box-shadow:0 0 0 16px rgba(166,217,215,0),0 8px 24px -10px rgba(0,0,0,.6)}}
 .static-copy{display:none}
@@ -224,7 +222,6 @@ p{margin:0 0 14px}
   .static-copy .hero-sub{max-width:36ch}
   .static-copy .btn{text-shadow:none}
   .end-cue{display:inline-flex;opacity:1;pointer-events:auto;bottom:18px;min-height:50px;font-size:16px}
-  .end-cue .hint{display:none}
   .static-copy{bottom:max(92px,11vh)}
 }
 /* static hero on wide screens (reduced motion): same room rule as the settle, the glamping stays clear */

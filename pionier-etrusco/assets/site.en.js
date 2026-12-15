@@ -72,7 +72,11 @@ if (hero) {
       if (Math.abs(op - b.op) > 0.004 || (op !== b.op && (op === 0 || op === 1))) { b.op = op; b.el.style.opacity = op.toFixed(3); }
       if (Math.abs(k - b.k) > 0.008 || (k !== b.k && (k === 0 || k === 1))) { b.k = k; b.el.style.setProperty('--k', k.toFixed(3)); }
       const live = op > 0.5;
-      if (live !== b.live) { b.live = live; b.el.classList.toggle('live', live); }
+      if (live !== b.live) {
+        b.live = live; b.el.classList.toggle('live', live);
+        // rev 158: the third step has its own "Richiedi disponibilità", so the nav's one steps aside while it is up
+        if (b.last) document.documentElement.classList.toggle('hero-end', live);
+      }
     }
     if (failed) {
       const e = smoothstep(p, 0.55, 0.9);
@@ -177,7 +181,7 @@ if (hero) {
     const range = hero.offsetHeight - innerHeight;
     scrollTo({ top: hero.offsetTop + next * range, behavior: reduced ? 'auto' : 'smooth' });
   });
-  // nobody scrolled in the usability test: after a few idle seconds at the top, show "Scorri o tocca qui"
+  // nobody scrolled in the usability test: after a few idle seconds at the top, the pill pulses (rev 155: no bubble above it)
   if (endCue) {
     const nudge = setTimeout(() => { if (scrollY < 40) endCue.classList.add('nudge'); }, 4500);
     const calm = () => { if (scrollY > 40) { clearTimeout(nudge); endCue.classList.remove('nudge'); removeEventListener('scroll', calm); } };
@@ -205,6 +209,7 @@ if (hero) {
   };
   const disableScrub = () => {
     if (!scrubOn) return; scrubOn = false;
+    document.documentElement.classList.remove('hero-end');
     removeEventListener('scroll', onScroll);
     if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; lastTick = 0; }
   };

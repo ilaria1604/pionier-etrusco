@@ -1454,3 +1454,17 @@ At the owner's request, the button goes back to its original place in `.walk-ui`
 - **Changed (`site.css`).** `.hero-h em` and `.hero-h .w.k` (the split accent words) leave the teal list and take `color:inherit`, the light sand #F3EEE7 of their line. This covers the three scroll steps and the phone's static opening. The accent words keep their italics.
 - **Kept.** The teal italic word in the other headings (sea, cta band, request form, detail page openings).
 - **Checked.** Italian and English at 1440 px and 390 px: one colour in every step and in the static copy, italics kept, the other headings still teal. No script errors.
+
+### Rev 158: no nav "Richiedi disponibilità" at the opening's third step
+- **Owner's request.** At the opening's third step ("Benvenuti al Pionier Etrusco.", with its own "Richiedi disponibilità") the nav's "Richiedi disponibilità" top right is not needed.
+- **Changed.**
+  - `site.js`: when the last band (`.b4`) goes live, the page gets class `hero-end`; it is removed when the band goes, and when the scrub is switched off. `site.en.js` is rebuilt by `gen-en`.
+  - `site.css`: `.hero-end .nav:not(.solid) .btn-sm` fades out and is hidden (no focus, no clicks). It keeps its place, so the nav does not shift. Once the page scrolls past the opening, the nav turns solid and the button comes back.
+  - The stale "Scorri o tocca qui" comment in `site.js` is corrected.
+- **Kept.** The phone's static opening (no scroll steps) keeps the nav button.
+- **Checked.** Italian and English at 1440 px:
+  - steps 1 and 2, nav button shown;
+  - step 3, hidden while the step's own button is up;
+  - below the opening, shown again;
+  - scrolling back up, hidden at step 3 and shown again at step 2.
+  - No script errors.

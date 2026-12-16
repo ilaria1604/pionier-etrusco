@@ -1474,3 +1474,9 @@ At the owner's request, the button goes back to its original place in `.walk-ui`
 - **Changed.** "Richiedi disponibilità" in `.b4` gets `ghost`, like "Le sistemazioni": dark glass, light sand text, light sand border. The sand main-button rules of rev 146 (`.b4 .btn:not(.ghost)`) are removed. The English page is rebuilt.
 - **Kept.** The phone's static opening keeps its filled "Richiedi disponibilità".
 - **Checked.** Italian and English at 1440 px, step 3: two identical ghost buttons. No script errors.
+
+### Rev 160: no wave frieze under the opening
+- **Owner's request.** Remove the Etruscan wave frieze under the opening.
+- **Removed.** The `.divider` block between the hero and Sistemazioni in `index.html`; the English page is rebuilt. Sistemazioni keeps its own 110 px top padding (72 px from the hero to its label on a phone).
+- **Kept.** The `.divider.mid` wave between Chi siamo and Domande frequenti, still drawn by `site.js`, and the `.divider` styles it uses.
+- **Checked.** Italian and English at 1440 px and 390 px: Sistemazioni follows the opening directly, the FAQ wave is drawn. No script errors.

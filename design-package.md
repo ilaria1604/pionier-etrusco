@@ -1539,3 +1539,9 @@ At the owner's request, the button goes back to its original place in `.walk-ui`
 - **English.** "Percorso" becomes "Breadcrumb"; "Tutte le sistemazioni" is no longer used, so its translation is removed.
 - **Unchanged.** Bungalow, glamping and mobile home keep their dark opening and the "Tutte le strutture" pill.
 - **Checked.** Italian and English at 1440 and 390: beige ground; breadcrumbs with the right links; mosaics loaded; nothing is wider than the screen; no script errors.
+
+### Rev 165: the light openings fade from water to sand
+- **Owner's request.** The owner said the beige "recalled the sea too little". From a preview of five sea colours (very light aqua, lagoon, the logo's light turquoise, water to sand, deep sea), the owner chose option 4.
+- **Changed.** `.page-hero.ph-light` now has the background `linear-gradient(180deg,#B5DEDC 0%,#D6ECEA 45%,var(--canvas) 100%)`: water at the top, fading to the light sand of the page. The opening runs into the section below with no edge.
+- **Kept from rev 164.** Dark brown words, the darker lede and label, the breadcrumbs, and the light sand nav.
+- **Checked.** Italian and English at 1440 and 390, local and live: mosaics loaded, breadcrumbs, nothing wider than the screen, no script errors.

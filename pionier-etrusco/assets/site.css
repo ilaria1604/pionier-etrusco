@@ -1350,9 +1350,10 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 /* ---------- light opening (rev 162, proposal B): Strutture and Piazzole ----------
    Words on the light sand at the left, a mosaic of photos at the right. No data-nav-over, so the nav is solid from the top.
    Strutture: a tall photo and two small, each a link to its page with a tag. Piazzole: four photos, staggered, no tags.
-   Rev 164: the ground is the logo beige (chosen from a preview of six colours), and breadcrumbs replace the
-   "Tutte le sistemazioni" pill; the lede, label and line button are a step darker to read well on the beige. */
-.page-hero.ph-light{display:block;min-height:0;background:var(--beige);color:var(--text-primary);padding:calc(var(--nav-h) + 26px) 0 72px}
+   Rev 164: breadcrumbs replace the "Tutte le sistemazioni" pill; the lede, label and line button are a step darker.
+   Rev 165: the beige "recalled the sea too little": from a preview of sea colours the owner chose "dal mare alla
+   spiaggia", water at the top fading to the light sand of the page at the bottom, so the opening runs into the page. */
+.page-hero.ph-light{display:block;min-height:0;background:linear-gradient(180deg,#B5DEDC 0%,#D6ECEA 45%,var(--canvas) 100%);color:var(--text-primary);padding:calc(var(--nav-h) + 26px) 0 72px}
 .page-hero.ph-light::before{display:none}
 .ph-light .label{color:#5A4D44}
 .crumbs{margin:0 0 46px;font-size:14px;line-height:1.4}

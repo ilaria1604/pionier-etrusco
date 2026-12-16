@@ -1381,6 +1381,16 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 @media (max-width:900px){.ph-grid{gap:40px}}
 @media (max-width:720px){.page-hero.ph-light{padding:calc(var(--nav-h) + 18px) 0 40px}.crumbs{margin-bottom:26px}.ph-grid{grid-template-columns:1fr;gap:32px}.ph-light .lede{font-size:17px}.ph-mosaic,.ph-mosaic.m4{height:380px}.ph-mosaic .tag{left:10px;bottom:10px;padding:6px 11px;font-size:12.5px}}
 
+/* rev 168: Bungalow page. The title and lede sit on top (title left, lede right), and the three type cards
+   ("Quale scegliere") follow straight under them. The water-to-sand gradient runs through both and ends under the cards. */
+.page-hero.ph-top{padding-bottom:36px;background:linear-gradient(180deg,#B5DEDC 0%,#C8E5E2 100%)}
+.ph-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 64px;align-items:end}
+.ph-head h1{margin:0}
+.ph-head .lede{margin:0 0 6px}
+main>section.detail.d-choose.ch-top:not(.fs){padding-top:6px;background:linear-gradient(180deg,#C8E5E2 0%,#DCEBE7 45%,var(--canvas) 100%)}
+.ch-top .choose{margin-top:0}
+@media (max-width:720px){.ph-head{grid-template-columns:1fr}.page-hero.ph-top{padding-bottom:18px}main>section.detail.d-choose.ch-top:not(.fs){padding-top:4px!important}}
+
 /* ---------- the Strutture page (rev 149) ---------- */
 .hub-list{padding:96px 0 80px}
 .hub-units{grid-template-columns:repeat(3,minmax(0,1fr))}

@@ -1324,6 +1324,9 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 .cookie-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .cookie-link{background:none;border:0;padding:0;font:inherit;cursor:pointer}
 .foot .legal{display:inline-flex;flex-wrap:wrap;gap:6px 18px}
+/* rev 172: the credit line sits under the company details */
+.foot .firma{display:flex;flex-direction:column;gap:6px}
+.foot .firma .by{opacity:.7}
 .foot .cookie-link{color:var(--on-night);border-bottom:1px solid rgba(243,238,231,.3)}
 .foot .cookie-link:hover{border-color:var(--accent-bright)}
 @media (max-width:560px){.cookie-box{left:10px;bottom:10px;width:calc(100% - 20px);padding:16px}}

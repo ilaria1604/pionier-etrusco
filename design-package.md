@@ -1523,3 +1523,19 @@ At the owner's request, the button goes back to its original place in `.walk-ui`
   - on Strutture it goes to the list (`#elenco`).
 - **English.** "See details" is added; "Vedi le strutture" is no longer used, so its translation is removed.
 - **Checked.** Italian and English at 1440 and 390: one button and the mosaics loaded; nothing is wider than the screen; no script errors.
+
+### Rev 164: the light openings in the logo beige, with breadcrumbs
+- **Owner's request.** The owner chose option 2 (logo beige #D7C6BB) from a preview of six backgrounds: today's sand, sand #E9E0D5, beige, cream, very light aqua, and night green. The owner also asked for breadcrumbs in place of the "Tutte le sistemazioni" button.
+- **Changed.**
+  - `.page-hero.ph-light` has the background `var(--beige)`. To read well on it:
+    - lede #4E3E33;
+    - label #5A4D44;
+    - line button border at .5.
+  - The nav stays light sand; the owner was offered matching it.
+  - Breadcrumbs: `<nav class="crumbs" aria-label="Percorso">` with Home › Sistemazioni (`index.html#sistemazioni`) › the page (`aria-current`).
+    - Style: 14 px; links underlined in #4E3E33; drawn chevrons; 44 px touch height.
+    - They sit at the top of the opening, where the pill was, and they now show on the phone too.
+  - The unused dark-hero `.crumbs` rules are replaced.
+- **English.** "Percorso" becomes "Breadcrumb"; "Tutte le sistemazioni" is no longer used, so its translation is removed.
+- **Unchanged.** Bungalow, glamping and mobile home keep their dark opening and the "Tutte le strutture" pill.
+- **Checked.** Italian and English at 1440 and 390: beige ground; breadcrumbs with the right links; mosaics loaded; nothing is wider than the screen; no script errors.

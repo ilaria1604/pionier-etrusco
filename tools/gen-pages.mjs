@@ -354,12 +354,9 @@ ${NAV(P.key)}
 <main id="main" tabindex="-1">
 
 ${P.mosaic ? `<section class="page-hero ph-light" aria-labelledby="page-t">
-  <nav class="unit-switch" aria-label="Sistemazioni">
-    <div class="wrap">
-      <a class="back" href="index.html#sistemazioni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Tutte le sistemazioni</a>
-    </div>
-  </nav>
-  <div class="wrap ph-grid">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Percorso"><ol><li><a href="index.html">Home</a></li><li><a href="index.html#sistemazioni">Sistemazioni</a></li><li aria-current="page">${P.h1}</li></ol></nav>
+    <div class="ph-grid">
     <div class="ph-words">
       <p class="label">${P.kicker}</p>
       <h1 id="page-t">${P.h1}</h1>
@@ -367,6 +364,7 @@ ${P.mosaic ? `<section class="page-hero ph-light" aria-labelledby="page-t">
       <div class="cta-row"><a class="btn line" href="#tipologie">Vedi dettagli</a></div>
     </div>
     <div class="ph-mosaic m4" aria-hidden="true">${P.mosaic.map(([f, pos]) => `<span><img src="assets/foto/${f}.jpg" alt="" style="object-position:${pos}"></span>`).join('')}</div>
+    </div>
   </div>
 </section>` : `<section class="page-hero" data-nav-over aria-labelledby="page-t">
   <img src="${P.heroImg}" alt="" style="object-position:${P.heroPos}">
@@ -521,12 +519,9 @@ ${NAV(H.key)}
 <main id="main" tabindex="-1">
 
 <section class="page-hero ph-light" aria-labelledby="page-t">
-  <nav class="unit-switch" aria-label="Sistemazioni">
-    <div class="wrap">
-      <a class="back" href="index.html#sistemazioni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Tutte le sistemazioni</a>
-    </div>
-  </nav>
-  <div class="wrap ph-grid">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Percorso"><ol><li><a href="index.html">Home</a></li><li><a href="index.html#sistemazioni">Sistemazioni</a></li><li aria-current="page">Strutture</li></ol></nav>
+    <div class="ph-grid">
     <div class="ph-words">
       <p class="label">Trovi tutto pronto</p>
       <h1 id="page-t">Strutture</h1>
@@ -534,6 +529,7 @@ ${NAV(H.key)}
       <div class="cta-row"><a class="btn line" href="#elenco">Vedi dettagli</a></div>
     </div>
     <div class="ph-mosaic m3">${['glamping', 'bungalow', 'home'].map(hubTile).join('')}</div>
+    </div>
   </div>
 </section>
 

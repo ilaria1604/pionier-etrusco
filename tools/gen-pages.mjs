@@ -492,10 +492,8 @@ ${FOOT}
     glamping: ['glam-interno-surf', '50% 50%', "L'ingresso sotto la tela, con la cucina in fondo"],
     home: ['home-soggiorno', '50% 55%', 'Il soggiorno con divano giallo e tavolo'],
   };
-  const hubTile = k => {
-    const u = UNITS[k];
-    return `<a href="${u.href}"><img src="assets/foto/${OUTSIDE[k][0]}.jpg" alt="" style="object-position:${OUTSIDE[k][1]}"><span class="tag">${u.title}</span></a>`; // rev 167: no prices on the opening photos
-  };
+  // rev 167: no prices on the opening photos; rev 170: no name pills and no links either, plain photos as on Piazzole
+  const hubTile = k => `<span><img src="assets/foto/${OUTSIDE[k][0]}.jpg" alt="" style="object-position:${OUTSIDE[k][1]}"></span>`;
   const hubCard = (k, i) => {
     const u = UNITS[k], [f, pos, alt] = INSIDE[k];
     return `<a class="unit rv" style="--i:${i}" href="${u.href}">
@@ -547,7 +545,7 @@ ${NAV(H.key)}
       <p class="lede">Bungalow in legno, glamping su due piani e mobile home nuove, nella pineta a 3 minuti dal mare. Trovi tutto pronto.</p>
       <div class="cta-row"><a class="btn line" href="#elenco">Vedi dettagli</a></div>
     </div>
-    <div class="ph-mosaic m3">${['glamping', 'bungalow', 'home'].map(hubTile).join('')}</div>
+    <div class="ph-mosaic m3" aria-hidden="true">${['glamping', 'bungalow', 'home'].map(hubTile).join('')}</div>
     </div>
   </div>
 </section>

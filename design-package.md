@@ -1590,3 +1590,11 @@ At the owner's request, the button goes back to its original place in `.walk-ui`
   - Bungalow, Glamping and Mobile home, Italian and English, at 1440, 820 and 390: the cards start right under the opening and are in the first screen; nothing is wider than the screen.
   - Piazzole and Strutture are unchanged.
   - No script errors.
+
+### Rev 170: Strutture opening photos without name pills
+- **Owner's request.** "togli le cta da qui", about the three photos in the Strutture opening, which had the pills "Glamping", "Bungalow" and "Mobile home".
+- **Change.** The three photos are now plain photos, as on Piazzole:
+  - no pills and no links (`<span>` tiles; the mosaic is `aria-hidden`, images with `alt=""`);
+  - the cards right below still link to each page;
+  - "Vedi dettagli" stays.
+- **Checked.** Italian and English at 1440 and 390: 3 photos loaded, 0 links, 0 pills, 3 cards, nothing wider than the screen, no script errors.

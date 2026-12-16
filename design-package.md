@@ -1619,3 +1619,6 @@ At the owner's request, the button goes back to its original place in `.walk-ui`
 - **Cookies and Analytics.** `assets/consent.js` now also runs on campingpionieretrusco.com.
 - **Redirects.** In `tools/redirects.txt` (Netlify's `_redirects`), the old WordPress paths now point at the real files (`/bungalow.html`, `/en/glamping.html` …), because Netlify serves the `.html` files. The WordPress site will send every old address to the same path on the .com, and this file then lands each one on the right page.
 - **Still to do, by the owner.** Buy the .com, point the Netlify project at the `produzione` branch, add the domain in Netlify and its DNS records at the registrar, then the redirect in WordPress and Search Console.
+
+### Rev 174
+Controllo del sito su Netlify (campingpionieretrusco.netlify.app) prima di comprare il dominio: 14 pagine IT/EN, 335 risorse, 73 redirect, 404, robots e sitemap a posto. Corretto gen-en: anche srcset prende ../ (la foto di sfondo della richiesta su telefono, in inglese, dava 404).

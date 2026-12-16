@@ -69,7 +69,7 @@ const page = name => {
     .replace('content="it_IT"', 'content="en_GB"')
     .replace(/(<link rel="canonical" href="https:\/\/example\.com\/)/, '$1en/')
     .replace(/(<meta property="og:url" content="https:\/\/example\.com\/)/, '$1en/')
-    .replace(/\b(src|href|data-src|data-poster|poster)="assets\//g, '$1="../assets/')
+    .replace(/\b(src|srcset|href|data-src|data-poster|poster)="assets\//g, '$1="../assets/')
     .replace(/assets\/(site|calc|consent)\.js/g, 'assets/$1.en.js');
 
   // the language link goes back to the Italian page

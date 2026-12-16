@@ -1349,10 +1349,49 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 /* phones: the three names (with "Mobile home") take two rows, so the Strutture tile gets a little more room (rev 135) */
 @media (max-width:560px){.duo-tile[data-side=s],.duo.p-open .duo-tile[data-side=s],.duo.s-open .duo-tile[data-side=s]{height:300px}}
 
+/* ---------- light opening (rev 162, proposal B): Strutture and Piazzole ----------
+   Words on the light sand at the left, a mosaic of photos at the right. No data-nav-over, so the nav is solid from the top.
+   Strutture: a tall photo and two small, each a link to its page with a tag. Piazzole: four photos, staggered, no tags. */
+.page-hero.ph-light{display:block;min-height:0;background:var(--canvas);color:var(--text-primary);padding:calc(var(--nav-h) + 92px) 0 72px}
+.page-hero.ph-light::before{display:none}
+.ph-light .unit-switch .back{background:var(--panel)}
+.ph-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:center}
+.ph-light h1{color:var(--text-primary);text-shadow:none;margin-bottom:22px}
+.ph-light .lede{color:var(--text-secondary);text-shadow:none;font-size:19px}
+.ph-light .btn.line{border-color:rgba(51,39,31,.4)}
+.ph-mosaic{display:grid;gap:12px;height:min(66vh,620px)}
+.ph-mosaic>*{position:relative;display:block;overflow:hidden;border-radius:20px;background:var(--panel)}
+.ph-mosaic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease-out)}
+.ph-mosaic a:hover img{transform:scale(1.04)}
+.ph-mosaic.m3{grid-template-columns:1.15fr 1fr;grid-template-rows:1fr 1fr}
+.ph-mosaic.m3>:first-child{grid-row:span 2}
+.ph-mosaic .tag{position:absolute;left:14px;bottom:14px;padding:8px 14px;border-radius:999px;background:var(--canvas);color:var(--text-primary);font-weight:600;font-size:14px;white-space:nowrap}
+.ph-mosaic.m4{height:min(60vh,560px);grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,minmax(0,1fr))}
+.ph-mosaic.m4>:nth-child(1){grid-area:1/1/4/2}
+.ph-mosaic.m4>:nth-child(2){grid-area:4/1/6/2}
+.ph-mosaic.m4>:nth-child(3){grid-area:1/2/3/3}
+.ph-mosaic.m4>:nth-child(4){grid-area:3/2/6/3}
+@media (max-width:900px){.ph-grid{gap:40px}}
+@media (max-width:720px){.page-hero.ph-light{padding:calc(var(--nav-h) + 40px) 0 40px}.ph-grid{grid-template-columns:1fr;gap:32px}.ph-light .lede{font-size:17px}.ph-mosaic,.ph-mosaic.m4{height:380px}.ph-mosaic .tag{left:10px;bottom:10px;padding:6px 11px;font-size:12.5px}}
+
 /* ---------- the Strutture page (rev 149) ---------- */
 .hub-list{padding:96px 0 80px}
-.hub-units{grid-template-columns:repeat(3,minmax(0,1fr))}
-@media (max-width:900px){.hub-units{grid-template-columns:1fr 1fr}}
+/* rev 162 (proposal B): one row per structure, a photo of the inside and the words side by side, alternating */
+.hub-rows{display:grid;gap:clamp(40px,6vw,88px);margin-top:48px}
+.hub-row{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hub-row:nth-child(even){grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.hub-row:nth-child(even) .ph{order:2}
+.hub-row .ph{display:block;aspect-ratio:4/3;border-radius:24px;overflow:hidden}
+.hub-row .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease-out)}
+.hub-row .ph:hover img{transform:scale(1.03)}
+.hub-row h3{font-family:var(--f-display);font-weight:900;font-size:clamp(34px,3.6vw,48px);line-height:1;margin:0 0 10px;color:var(--text-primary)}
+.hub-row .meta{display:block;font-size:16.5px;color:var(--text-secondary);margin-bottom:18px}
+.hub-row .u-pts{margin:0 0 22px}
+.hub-row .price{display:flex;align-items:baseline;gap:8px;padding:16px 0 22px;border-top:1px dashed rgba(106,87,75,.35)}
+.hub-row .price b{font-weight:600;font-size:26px;color:var(--text-primary)}
+.hub-row .price small{font-size:14px;color:var(--text-primary)}
+.hub-row .btn.line:hover{background:var(--btn);color:var(--on-btn);border-color:transparent}
+@media (max-width:720px){.hub-row,.hub-row:nth-child(even){grid-template-columns:1fr;gap:20px}.hub-row:nth-child(even) .ph{order:0}.hub-rows{margin-top:32px}}
 .u-pts{list-style:none;margin:6px 0 2px;padding:0;display:grid;gap:4px;font-size:14.5px;line-height:1.4;color:var(--text-secondary)}
 .u-pts li{display:flex;align-items:flex-start;gap:8px}
 .u-pts svg,.hub-all svg{width:16px;height:16px;flex:none;margin-top:2px;fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}

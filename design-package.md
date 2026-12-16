@@ -1576,3 +1576,17 @@ At the owner's request, the button goes back to its original place in `.walk-ui`
   - Italian and English at 1440, 820 and 390: the first card starts 6–8 px under the opening and is in the first screen; 3 cards; breadcrumbs; nothing wider than the screen.
   - Glamping, mobile home and Piazzole are unchanged.
   - No script errors.
+
+### Rev 169: the same opening on Glamping and Mobile home; title and lede lower
+- **Owner's request.** "fai lo stesso anche per glamping e mobile home e abbassa la scritta del titolo e descrizione destra".
+- **Glamping and Mobile home.** They now have the rev 168 opening (`typesTop` in `tools/gen-pages.mjs`):
+  - light water-to-sand gradient;
+  - breadcrumbs Home › Sistemazioni › Strutture › page;
+  - the label ("Luxury Lodge 45 mq · 4 posti" / "Premium Comfort 34 mq · 4 posti") and the title at the left, the lede at the right;
+  - the card ("La sistemazione") right under the title.
+- **Removed.** The section headings "Una tenda su due piani, per 4 persone" and "Due camere e due bagni, per 4 persone", the dark photo opening with "Tutte le strutture", "Richiedi disponibilità" and "Vedi i prezzi", and the English translations no longer used.
+- **Title and lede lower.** The gap under the breadcrumbs grows from 46 to 96 px (44 px on the phone, `.ph-top .crumbs`), on all three pages.
+- **Checked.**
+  - Bungalow, Glamping and Mobile home, Italian and English, at 1440, 820 and 390: the cards start right under the opening and are in the first screen; nothing is wider than the screen.
+  - Piazzole and Strutture are unchanged.
+  - No script errors.

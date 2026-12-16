@@ -128,6 +128,8 @@ const PAGES = [
     title: 'Glamping Luxury Lodge a Montalto Marina · Camping Pionier Etrusco',
     desc: 'Glamping Luxury Lodge 45 mq a forma di A, su due piani, per 4 persone, con bagno privato e cucina, nella pineta di Montalto Marina. Tariffe 2027.',
     heroImg: 'assets/foto/glam-cover.jpg', heroPos: '50% 56%',
+    // rev 169: same opening as the bungalow page (rev 168), the card straight under the title
+    typesTop: true, kicker: 'Luxury Lodge 45 mq · 4 posti',
     h1: 'Glamping',
     lede: 'La Glamping Luxury Lodge è una tenda a forma di A su due piani, con tutti i comfort: cucina, bagno privato e due camere. Il camping in tenda, ma comodo.',
     facts: [['Luxury Lodge 45 mq', '#tipologie'], '4 posti', 'Su due piani', ['Da domenica a domenica', '#prezzi'], ['da € 450 a settimana', '#prezzi']], calc: 'glam',
@@ -153,6 +155,8 @@ const PAGES = [
     title: 'Mobile home a Montalto Marina · Camping Pionier Etrusco',
     desc: 'Mobile home Premium Comfort 34 mq per 4 persone, con due camere, due bagni, lavastoviglie e veranda sulla pineta di Montalto Marina. Tariffe 2027.',
     heroImg: 'assets/foto/home-2.jpg', heroPos: '50% 55%',
+    // rev 169: same opening as the bungalow page (rev 168), the card straight under the title
+    typesTop: true, kicker: 'Premium Comfort 34 mq · 4 posti',
     h1: 'Mobile home',
     lede: 'Le nuovissime mobile home Premium Comfort: 34 mq con due camere, due bagni e una veranda arredata affacciata sulla pineta.',
     facts: [['Premium Comfort 34 mq', '#tipologie'], '4 posti', '2 bagni', ['Da domenica a domenica', '#prezzi'], ['da € 600 a settimana', '#prezzi']], calc: 'home',

@@ -1,11 +1,12 @@
-# Old WordPress addresses. None of those pages exists any more: each address lands on the new page that covers the topic.
+# Old WordPress addresses (campingpionieretrusco.it). The old site sends every address to the same path on the new domain,
+# and Netlify reads this file as _redirects. None of those pages exists any more: each address lands on the new page that covers the topic.
 /camping/ /#camping 301
-/mono-20mq/ /bungalow 301
-/trilocale-28mq/ /bungalow 301
-/trilocale-superior-48mq/ /bungalow 301
-/glamping-luxury/ /glamping 301
-/home-comfort/ /home 301
-/home-comfort-premium/ /home 301
+/mono-20mq/ /bungalow.html 301
+/trilocale-28mq/ /bungalow.html 301
+/trilocale-superior-48mq/ /bungalow.html 301
+/glamping-luxury/ /glamping.html 301
+/home-comfort/ /home.html 301
+/home-comfort-premium/ /home.html 301
 /spiaggia/ /#mare 301
 /ristorante/ /#servizi 301
 /sport/ /#servizi 301
@@ -40,15 +41,15 @@
 /author/campingpionieretrusco/ / 301
 /author/campingpionieretrusco-it/ / 301
 /en/the-campsite/ /en/#camping 301
-/en/pitches/ /en/piazzole 301
-/en/bungalows/ /en/bungalow 301
-/en/one-room-20sm-q/ /en/bungalow 301
-/en/three-room-28sm-q/ /en/bungalow 301
-/en/superior-three-room-48sm-q/ /en/bungalow 301
-/en/glamping-lazio/ /en/glamping 301
-/en/glamping-luxury-lodge/ /en/glamping 301
-/en/home-accommodation/ /en/home 301
-/en/home-premium-comfort/ /en/home 301
+/en/pitches/ /en/piazzole.html 301
+/en/bungalows/ /en/bungalow.html 301
+/en/one-room-20sm-q/ /en/bungalow.html 301
+/en/three-room-28sm-q/ /en/bungalow.html 301
+/en/superior-three-room-48sm-q/ /en/bungalow.html 301
+/en/glamping-lazio/ /en/glamping.html 301
+/en/glamping-luxury-lodge/ /en/glamping.html 301
+/en/home-accommodation/ /en/home.html 301
+/en/home-premium-comfort/ /en/home.html 301
 /en/beaches/ /en/#mare 301
 /en/our-restaurant/ /en/#servizi 301
 /en/sport-2/ /en/#servizi 301

@@ -96,6 +96,7 @@ for (const p of pages) {
   const html = responsive(fs.readFileSync(out, 'utf8'))
     .replaceAll('https://example.com', SITE)
     .replace(/\s*<!-- DEPLOY STEP:[^>]*-->/g, '')
+    .replace('<head>', /github\.io/.test(SITE) ? '<head>\n<meta name="robots" content="noindex">' : '<head>')
     .replace(/(href|src)="((?:\.\.\/)?assets\/)([\w.-]+\.(?:css|js))"/g, (m, a, dir, f) => `${a}="${dir}${f}?v=${version(f)}"`);
   fs.writeFileSync(out, html);
 }
@@ -105,7 +106,9 @@ console.log(`foto: ${sizedCopies.size} copie ridotte usate dalle pagine`);
 // for search engines, and the old addresses of the WordPress site
 const urls = pages.map(p => path.relative(SRC, p)).filter(r => r !== '404.html').map(r => `${SITE}/${r.replace(/(^|\/)index\.html$/, '$1')}`);
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
-fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+// rev 173: only the real domain goes to search engines; the GitHub preview says noindex
+const PREVIEW = /github\.io/.test(SITE);
+fs.writeFileSync(path.join(OUT, 'robots.txt'), PREVIEW ? 'User-agent: *\nAllow: /\n' : `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 fs.copyFileSync(path.join(ROOT, 'tools/redirects.txt'), path.join(OUT, '_redirects'));
 console.log(`dist/: ${kept} file copiati, ${skipped.length} non usati lasciati fuori`);
 if (skipped.length) console.log('  fuori: ' + skipped.join(', '));

@@ -1609,3 +1609,13 @@ At the owner's request, the button goes back to its original place in `.walk-ui`
 - **Owner's request.** "sotto scrivi powered by ladylana & seralfa".
 - **Change.** Under the company details (© · P. IVA · REA · capital), every page now shows "Powered by ladylana & seralfa". It is the same text in English, in plain text with no link and slightly dimmer (`.foot .firma .by`, opacity .7). The two lines are wrapped in `.foot .firma`, a column.
 - **Checked.** Home, Bungalow and English home at 1440 and 390: nothing wider than the screen.
+
+### Rev 173: ready for www.campingpionieretrusco.com on Netlify
+- **Owner's decision.** The new site goes on a new domain, campingpionieretrusco.com, which was free on 16 December 2026. The old WordPress site on campingpionieretrusco.it redirects there, with a rule built together in WordPress. The request form and its emails stay as they are (Google Apps Script, rev 80).
+- **Real site.** `tools/publish-sito.sh`:
+  - builds `dist/` for `https://www.campingpionieretrusco.com` (canonical, hreflang, og:url, sitemap, robots), adds a `netlify.toml` that publishes the files as they are, and commits it to the `produzione` branch;
+  - is run only when the owner asks to publish the real site, because each Netlify deploy costs credits (about 20 deploys a month on the free plan).
+- **Preview.** `tools/publish.sh` (GitHub Pages) stays the everyday preview. Its build now carries `<meta name="robots" content="noindex">` and a robots.txt without a sitemap, so only the real domain goes to search engines.
+- **Cookies and Analytics.** `assets/consent.js` now also runs on campingpionieretrusco.com.
+- **Redirects.** In `tools/redirects.txt` (Netlify's `_redirects`), the old WordPress paths now point at the real files (`/bungalow.html`, `/en/glamping.html` …), because Netlify serves the `.html` files. The WordPress site will send every old address to the same path on the .com, and this file then lands each one on the right page.
+- **Still to do, by the owner.** Buy the .com, point the Netlify project at the `produzione` branch, add the domain in Netlify and its DNS records at the registrar, then the redirect in WordPress and Search Console.

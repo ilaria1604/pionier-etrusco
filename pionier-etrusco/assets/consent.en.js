@@ -2,7 +2,7 @@
 // Nothing reaches Google Analytics before the visitor accepts. It only runs on the real domain: previews set no cookies, show no banner and stay out of the statistics.
 (() => {
   const GA_ID = 'G-JLL505H4Y3'; // the old site's Analytics property, so the history carries on
-  if (!/(^|\.)campingpionieretrusco\.it$/.test(location.hostname)) return;
+  if (!/(^|\.)campingpionieretrusco\.(it|com)$/.test(location.hostname)) return; // rev 173: the new site goes on the .com
   const KEY = 'cp-consenso', LIFE = 182 * 864e5; // after 6 months the choice is asked again
 
   const load = () => {

@@ -72,7 +72,7 @@ export const TEXT = {
   '0766 802807': '+39 0766 802807', '329 3671083': '+39 329 3671083',
   'Aperto dal 15 aprile al 26 settembre 2027': 'Open from 15 April to 26 September 2027', 'Listino 2027 in PDF': '2027 price list (PDF, in Italian)',
   "Il video iniziale è un'illustrazione creata con l'intelligenza artificiale. Le foto nelle sezioni sono del campeggio.": 'The opening video is an illustration created with artificial intelligence. The photos in the sections are of the campsite.',
-  '© Camping Pionier Etrusco · P. IVA 01513620565': '© Camping Pionier Etrusco · VAT no. 01513620565', 'Privacy e cookie': 'Privacy and cookies', 'Preferenze cookie': 'Cookie preferences',
+  '© Camping Pionier Etrusco · P. IVA 01513620565 · REA 90814 · Capitale sociale € 25.822,84': '© Camping Pionier Etrusco · VAT no. 01513620565 · REA 90814 · Share capital € 25,822.84', 'Privacy e cookie': 'Privacy and cookies', 'Preferenze cookie': 'Cookie preferences',
 
   // head of each page
   'Camping Pionier Etrusco · Montalto Marina, dal 1953': 'Camping Pionier Etrusco · Montalto Marina, since 1953',

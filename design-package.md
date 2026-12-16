@@ -1598,3 +1598,9 @@ At the owner's request, the button goes back to its original place in `.walk-ui`
   - the cards right below still link to each page;
   - "Vedi dettagli" stays.
 - **Checked.** Italian and English at 1440 and 390: 3 photos loaded, 0 links, 0 pills, 3 cards, nothing wider than the screen, no script errors.
+
+### Rev 171: REA and share capital in the footer
+- **Owner's request.** Asked whether the company details and the privacy and cookie links of the old site's footer were on the new site. Privacy, cookies and P. IVA were already there; REA and share capital were not.
+- **Change.** The footer line on every page now reads "© Camping Pionier Etrusco · P. IVA 01513620565 · REA 90814 · Capitale sociale € 25.822,84" (English: "VAT no. … · REA 90814 · Share capital € 25,822.84"). Non-breaking spaces keep each label with its number on phones.
+- **Already there.** "Privacy e cookie" leads to `privacy.html`. The "Preferenze cookie" button appears only on campingpionieretrusco.it, together with the cookie banner (rev 80).
+- **Checked.** Home, Bungalow and English home at 1440 and 390: nothing wider than the screen; no label split from its number.

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.campingpionieretrusco.com/sitemap.xml
+Sitemap: https://campingpionieretrusco.com/sitemap.xml

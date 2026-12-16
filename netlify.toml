@@ -1,0 +1,3 @@
+# Netlify: the files are already built, publish them as they are
+[build]
+  publish = "."

@@ -1545,3 +1545,12 @@ At the owner's request, the button goes back to its original place in `.walk-ui`
 - **Changed.** `.page-hero.ph-light` now has the background `linear-gradient(180deg,#B5DEDC 0%,#D6ECEA 45%,var(--canvas) 100%)`: water at the top, fading to the light sand of the page. The opening runs into the section below with no edge.
 - **Kept from rev 164.** Dark brown words, the darker lede and label, the breadcrumbs, and the light sand nav.
 - **Checked.** Italian and English at 1440 and 390, local and live: mosaics loaded, breadcrumbs, nothing wider than the screen, no script errors.
+
+### Rev 166: Strutture cards side by side again, and the gradient ends in the list
+- **Owner's request.** "Nella parte delle strutture metti di nuovo le card affiancate e fai finire il gradiente anche in quella sezione".
+- **Cards.** The rev 162 rows are replaced by the three cards side by side again (`.units.hub-units`, `hubCard`):
+  - photos of the inside, so the outside photos of the opening are not repeated: bungalow-veranda, glam-interno-surf, home-soggiorno, with alt texts (one new, two already used on the detail pages);
+  - same layout as before rev 162: 3 columns, 2 under 900 px, and a sideways carousel on the phone;
+  - the `.hub-row` rules and the "Scopri i …" texts are removed.
+- **Gradient (Strutture only).** The opening goes from water #B5DEDC to a paler water #D3EBE8. The list section (`.hub-list`) carries on from #D3EBE8 through #E6EEE8 to the page sand, and ends there, above the dark band. Piazzole keeps its gradient inside the opening.
+- **Checked.** Italian and English at 1440, 820 and 390: 3 cards loaded (one row on desktop, two columns on tablet, carousel on phone), the two gradients meet on the same colour, nothing wider than the screen, no script errors.

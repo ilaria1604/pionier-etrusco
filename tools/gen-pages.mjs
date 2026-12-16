@@ -469,23 +469,27 @@ ${FOOT}
     home: ['Nuove, con due bagni', 'Lavastoviglie e veranda arredata', 'In estate da domenica a domenica'],
   };
   const CHK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-  // rev 162 (proposal B): the opening shows the outside of each structure, the rows below show the inside
+  // rev 162 (proposal B): the opening shows the outside of each structure, the list below shows the inside;
+  // rev 166: the list is back to three cards side by side (owner's request), still with the inside photos
   const OUTSIDE = { glamping: ['glam-fiori', '50% 55%'], bungalow: ['bung-hero', '50% 60%'], home: ['home-2', '50% 60%'] };
-  const INSIDE = { bungalow: ['bungalow-veranda', '50% 55%'], glamping: ['glam-interno-surf', '50% 50%'], home: ['home-soggiorno', '50% 55%'] };
-  const GO = { bungalow: 'Scopri i bungalow', glamping: 'Scopri il glamping', home: 'Scopri le mobile home' };
+  const INSIDE = {
+    bungalow: ['bungalow-veranda', '50% 55%', 'La veranda del bungalow, con il tavolo apparecchiato'],
+    glamping: ['glam-interno-surf', '50% 50%', "L'ingresso sotto la tela, con la cucina in fondo"],
+    home: ['home-soggiorno', '50% 55%', 'Il soggiorno con divano giallo e tavolo'],
+  };
   const hubTile = k => {
     const u = UNITS[k];
     return `<a href="${u.href}"><img src="assets/foto/${OUTSIDE[k][0]}.jpg" alt="" style="object-position:${OUTSIDE[k][1]}"><span class="tag">${u.title} · da ${u.price[0]}</span></a>`;
   };
-  const hubRow = k => {
-    const u = UNITS[k];
-    return `<article class="hub-row" data-reveal>
-        <a class="ph rv" style="--i:0" href="${u.href}" tabindex="-1" aria-hidden="true"><img src="assets/foto/${INSIDE[k][0]}.jpg" alt="" style="object-position:${INSIDE[k][1]}" loading="lazy"></a>
-        <div class="tx rv" style="--i:1"><h3>${u.title}</h3><span class="meta">${u.meta}</span>
+  const hubCard = (k, i) => {
+    const u = UNITS[k], [f, pos, alt] = INSIDE[k];
+    return `<a class="unit rv" style="--i:${i}" href="${u.href}">
+        <div class="ph"><img src="assets/foto/${f}.jpg" alt="${alt}" style="object-position:${pos}" loading="lazy"></div>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <div class="body"><h3>${u.title}</h3><span class="meta">${u.meta}</span>
           <ul class="u-pts">${PTS[k].map(t => `<li>${CHK}${t}</li>`).join('')}</ul>
-          <div class="price"><small>da</small><b>${u.price[0]}</b><small>${u.price[1]}</small></div>
-          <a class="btn line" href="${u.href}">${GO[k]}</a></div>
-      </article>`;
+          <div class="price"><small>da</small><b>${u.price[0]}</b><small>${u.price[1]}</small></div></div>
+      </a>`;
   };
   const html = `<!doctype html>
 <html lang="it">
@@ -536,8 +540,8 @@ ${NAV(H.key)}
 <section class="detail hub-list" id="elenco" aria-labelledby="elenco-t">
   <div class="wrap">
     <div data-reveal><p class="label rv" style="--i:0">Scegli la struttura</p><h2 class="h2 rv" id="elenco-t" style="--i:1">Tre modi di trovare tutto <em>pronto</em>.</h2></div>
-    <div class="hub-rows">
-      ${['bungalow', 'glamping', 'home'].map(hubRow).join('\n      ')}
+    <div class="units hub-units" data-reveal>
+      ${['bungalow', 'glamping', 'home'].map(hubCard).join('\n      ')}
     </div>
     <ul class="hub-all" data-reveal>
       <li class="rv" style="--i:0">${CHK}<span><b>In tutte le strutture:</b> lenzuola incluse, aria condizionata, ombrellone e 2 lettini in spiaggia, parcheggio di 1 auto e wi-fi.</span></li>

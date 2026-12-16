@@ -1493,3 +1493,25 @@ At the owner's request, the button goes back to its original place in `.walk-ui`
   - With reduced motion: still.
   - A click moves to step 2.
   - No script errors.
+
+### Rev 162: light opening (proposal B) on Strutture and Piazzole; Strutture lists one structure per row
+- **Owner's request.** After the previews (four openings for Strutture, then two ways to go on below B), the owner said "ok fai la b anche per le piazzole con un piccolo mosaico di foto a destra senza mettere nessun tag sulle foto".
+- **Opening (`.page-hero.ph-light`, both pages, made by `tools/gen-pages.mjs`).**
+  - Layout: the words sit on the light sand (`--canvas`) at the left, in dark brown. They are a small label, the title, the lede, "Richiedi disponibilità" and a line button ("Vedi le strutture" / "Vedi i prezzi").
+  - Mosaic at the right (`.ph-mosaic`):
+    - Strutture (`m3`): the glamping tall, plus the bungalow and the mobile home. Each photo links to its page and carries a tag such as "Glamping · da € 450"; the prices come from `UNITS`.
+    - Piazzole (`m4`): four photos, staggered in two columns, with no tags and no links (aria-hidden). The photos are piazzole-pineta, piazzola-tenda, piazzola-camper and viale-camper.
+  - The section has no `data-nav-over`, so the nav is solid from the top.
+  - Phone: the mosaic goes under the words, 380 px high.
+  - Labels: "Trovi tutto pronto" (Strutture, as in the preview) and "A 100 metri dal mare" (Piazzole, from the page's facts).
+- **Strutture below the opening (`.hub-rows`).**
+  - One row per structure, in place of the three cards: a 4:3 photo of the inside or the veranda (bungalow-veranda, glam-interno-surf, home-soggiorno), so the outside photos of the opening are not repeated.
+  - Next to it: name, size and places, the three points, the "da" price and a line button ("Scopri i bungalow / il glamping / le mobile home").
+  - The photos alternate left and right; on the phone they stack.
+  - The unused `.hub-units` rules are removed.
+- **Unchanged.** Bungalow, glamping and mobile home pages keep their photo opening.
+- **English.** Seven new texts were added to `tools/en-testi.mjs`.
+- **Checked.**
+  - Italian and English at 1440 and 390: the opening is light and the nav solid; the mosaics load 3/3 and 4/4; Strutture has 3 tags and Piazzole none; Strutture has 3 rows with the right links; nothing is wider than the screen.
+  - The other detail pages are unchanged.
+  - No script errors.

@@ -69,6 +69,9 @@ const PAGES = [
     title: 'Piazzole e camper stop a Montalto Marina · Camping Pionier Etrusco',
     desc: 'Piazzole ombreggiate per camper, roulotte e tende nella pineta di Montalto Marina, a 100 metri dal mare. Area camper stop pet friendly. Tariffe 2027.',
     heroImg: 'assets/foto/piaz-11.jpg', heroPos: '50% 45%',
+    // rev 162: the light opening (proposal B), with a small mosaic of photos on the right, no tags on them
+    kicker: 'A 100 metri dal mare',
+    mosaic: [['piazzole-pineta', '50% 60%'], ['piazzola-tenda', '50% 60%'], ['piazzola-camper', '50% 55%'], ['viale-camper', '50% 60%']],
     h1: 'Piazzole',
     lede: "Piazzole nel cuore della pineta, all'ombra dei pini, per camper, roulotte, tende e tendauto. E un'area camper stop per le soste brevi, dove anche il tuo cane è il benvenuto.",
     facts: ['Camper · Roulotte · Tende', "All'ombra dei pini", '100 metri dal mare', ['da € 9 a notte', '#prezzi']], calc: 'piaz',
@@ -349,11 +352,26 @@ ${NAV(P.key)}
 
 <main id="main" tabindex="-1">
 
-<section class="page-hero" data-nav-over aria-labelledby="page-t">
+${P.mosaic ? `<section class="page-hero ph-light" aria-labelledby="page-t">
+  <nav class="unit-switch" aria-label="Sistemazioni">
+    <div class="wrap">
+      <a class="back" href="index.html#sistemazioni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Tutte le sistemazioni</a>
+    </div>
+  </nav>
+  <div class="wrap ph-grid">
+    <div class="ph-words">
+      <p class="label">${P.kicker}</p>
+      <h1 id="page-t">${P.h1}</h1>
+      <p class="lede">${P.lede}</p>
+      <div class="cta-row"><a class="btn" href="${ask(P.pick)}">Richiedi disponibilità</a><a class="btn line" href="#prezzi">Vedi i prezzi</a></div>
+    </div>
+    <div class="ph-mosaic m4" aria-hidden="true">${P.mosaic.map(([f, pos]) => `<span><img src="assets/foto/${f}.jpg" alt="" style="object-position:${pos}"></span>`).join('')}</div>
+  </div>
+</section>` : `<section class="page-hero" data-nav-over aria-labelledby="page-t">
   <img src="${P.heroImg}" alt="" style="object-position:${P.heroPos}">
   <nav class="unit-switch" aria-label="Sistemazioni">
     <div class="wrap">
-      <a class="back" href="${P.key === 'piazzole' ? 'index.html#sistemazioni' : 'strutture.html'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>${P.key === 'piazzole' ? 'Tutte le sistemazioni' : 'Tutte le strutture'}</a>
+      <a class="back" href="strutture.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Tutte le strutture</a>
     </div>
   </nav>
   <div class="wrap">
@@ -361,7 +379,7 @@ ${NAV(P.key)}
     <p class="lede">${P.lede}</p>
     <div class="cta-row"><a class="btn" href="${ask(P.pick)}">Richiedi disponibilità</a><a class="btn ghost" href="#prezzi">Vedi i prezzi</a></div>
   </div>
-</section>
+</section>`}
 ${P.types ? choose : photos}
 
 <section class="detail tariffe" id="prezzi" aria-labelledby="prezzi-t">
@@ -452,15 +470,23 @@ ${FOOT}
     home: ['Nuove, con due bagni', 'Lavastoviglie e veranda arredata', 'In estate da domenica a domenica'],
   };
   const CHK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-  const hubCard = (k, i) => {
+  // rev 162 (proposal B): the opening shows the outside of each structure, the rows below show the inside
+  const OUTSIDE = { glamping: ['glam-fiori', '50% 55%'], bungalow: ['bung-hero', '50% 60%'], home: ['home-2', '50% 60%'] };
+  const INSIDE = { bungalow: ['bungalow-veranda', '50% 55%'], glamping: ['glam-interno-surf', '50% 50%'], home: ['home-soggiorno', '50% 55%'] };
+  const GO = { bungalow: 'Scopri i bungalow', glamping: 'Scopri il glamping', home: 'Scopri le mobile home' };
+  const hubTile = k => {
     const u = UNITS[k];
-    return `<a class="unit rv" style="--i:${i}" href="${u.href}">
-        <div class="ph"><img src="${u.img}" alt="${u.alt}" loading="lazy"></div>
-        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        <div class="body"><h3>${u.title}</h3><span class="meta">${u.meta}</span>
+    return `<a href="${u.href}"><img src="assets/foto/${OUTSIDE[k][0]}.jpg" alt="" style="object-position:${OUTSIDE[k][1]}"><span class="tag">${u.title} · da ${u.price[0]}</span></a>`;
+  };
+  const hubRow = k => {
+    const u = UNITS[k];
+    return `<article class="hub-row" data-reveal>
+        <a class="ph rv" style="--i:0" href="${u.href}" tabindex="-1" aria-hidden="true"><img src="assets/foto/${INSIDE[k][0]}.jpg" alt="" style="object-position:${INSIDE[k][1]}" loading="lazy"></a>
+        <div class="tx rv" style="--i:1"><h3>${u.title}</h3><span class="meta">${u.meta}</span>
           <ul class="u-pts">${PTS[k].map(t => `<li>${CHK}${t}</li>`).join('')}</ul>
-          <div class="price"><small>da</small><b>${u.price[0]}</b><small>${u.price[1]}</small></div></div>
-      </a>`;
+          <div class="price"><small>da</small><b>${u.price[0]}</b><small>${u.price[1]}</small></div>
+          <a class="btn line" href="${u.href}">${GO[k]}</a></div>
+      </article>`;
   };
   const html = `<!doctype html>
 <html lang="it">
@@ -493,25 +519,28 @@ ${NAV(H.key)}
 
 <main id="main" tabindex="-1">
 
-<section class="page-hero" data-nav-over aria-labelledby="page-t">
-  <img src="${H.heroImg}" alt="" style="object-position:${H.heroPos}">
+<section class="page-hero ph-light" aria-labelledby="page-t">
   <nav class="unit-switch" aria-label="Sistemazioni">
     <div class="wrap">
       <a class="back" href="index.html#sistemazioni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Tutte le sistemazioni</a>
     </div>
   </nav>
-  <div class="wrap">
-    <h1 id="page-t">Strutture</h1>
-    <p class="lede">Bungalow in legno, glamping su due piani e mobile home nuove, nella pineta a 3 minuti dal mare. Trovi tutto pronto.</p>
-    <div class="cta-row"><a class="btn" href="index.html#richiesta">Richiedi disponibilità</a><a class="btn ghost" href="#elenco">Vedi le strutture</a></div>
+  <div class="wrap ph-grid">
+    <div class="ph-words">
+      <p class="label">Trovi tutto pronto</p>
+      <h1 id="page-t">Strutture</h1>
+      <p class="lede">Bungalow in legno, glamping su due piani e mobile home nuove, nella pineta a 3 minuti dal mare. Trovi tutto pronto.</p>
+      <div class="cta-row"><a class="btn" href="index.html#richiesta">Richiedi disponibilità</a><a class="btn line" href="#elenco">Vedi le strutture</a></div>
+    </div>
+    <div class="ph-mosaic m3">${['glamping', 'bungalow', 'home'].map(hubTile).join('')}</div>
   </div>
 </section>
 
 <section class="detail hub-list" id="elenco" aria-labelledby="elenco-t">
   <div class="wrap">
     <div data-reveal><p class="label rv" style="--i:0">Scegli la struttura</p><h2 class="h2 rv" id="elenco-t" style="--i:1">Tre modi di trovare tutto <em>pronto</em>.</h2></div>
-    <div class="units hub-units" data-reveal>
-      ${['bungalow', 'glamping', 'home'].map(hubCard).join('\n      ')}
+    <div class="hub-rows">
+      ${['bungalow', 'glamping', 'home'].map(hubRow).join('\n      ')}
     </div>
     <ul class="hub-all" data-reveal>
       <li class="rv" style="--i:0">${CHK}<span><b>In tutte le strutture:</b> lenzuola incluse, aria condizionata, ombrellone e 2 lettini in spiaggia, parcheggio di 1 auto e wi-fi.</span></li>

@@ -198,20 +198,21 @@ p{margin:0 0 14px}
 .ring circle.track{stroke:rgba(243,238,231,.18)}
 .ring circle.bar{transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset .2s linear}
 .stage.video-ready .ring{opacity:0}
-@keyframes cue{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
 .stage.video-failed .ring{display:none}
-/* scroll cue: a labelled pill at the bottom centre of every scene; click = next phrase, last scene = next section.
-   After a few idle seconds at the top it pulses (usability test: nobody scrolled the hero).
-   Rev 155: the "Scorri o tocca qui" bubble above it is removed at the owner's request. */
-.end-cue{position:absolute;left:50%;bottom:26px;z-index:3;transform:translateX(-50%);display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 20px 0 26px;border-radius:999px;color:var(--on-night);background:rgba(8,12,10,.62);border:1px solid rgba(243,238,231,.72);backdrop-filter:blur(8px);box-shadow:0 8px 24px -10px rgba(0,0,0,.6);font-weight:600;font-size:17px;text-decoration:none;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .6s var(--ease-out),background-color .3s var(--ease-out),border-color .3s var(--ease-out)}
+/* scroll cue at the bottom centre of every scene; click = next phrase, last scene = next section.
+   Rev 161: the owner wanted something more minimal than the "Scopri il camping" pill: a small "Scorri"
+   over a thin vertical line, a light segment running down it, over and over (nobody scrolled the hero
+   in the usability test, so it keeps moving; the old idle pulse and its bubble are gone). */
+.end-cue{position:absolute;left:50%;bottom:20px;z-index:3;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:12px;padding:10px 16px 0;color:var(--on-night);font-weight:600;font-size:12px;line-height:1;letter-spacing:.26em;text-transform:uppercase;text-decoration:none;white-space:nowrap;text-shadow:0 1px 10px rgba(5,8,7,.7);opacity:0;pointer-events:none;transition:opacity .6s var(--ease-out)}
+.end-cue .cue-t{margin-right:-.26em}
+.end-cue .cue-line{position:relative;display:block;width:1px;height:56px;overflow:hidden;background:rgba(243,238,231,.32)}
+.end-cue .cue-line::after{content:"";position:absolute;inset:0;background:var(--on-night);transform:translateY(-100%);animation:cueline 2.4s var(--ease-soft) infinite}
+@keyframes cueline{0%{transform:translateY(-100%)}55%{transform:translateY(0)}100%{transform:translateY(100%)}}
+.end-cue:hover .cue-line{background:rgba(243,238,231,.6)}
 .stage.video-ready .end-cue,.stage.video-failed .end-cue{opacity:1;pointer-events:auto}
-.end-cue:hover{background:rgba(0,128,126,.9);border-color:transparent}
-.end-cue svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;animation:cue 2.4s var(--ease-soft) -.6s infinite}
-.end-cue.nudge{animation:cuering 2.2s var(--ease-soft) infinite}
-@keyframes cuering{0%{box-shadow:0 0 0 0 rgba(166,217,215,.55),0 8px 24px -10px rgba(0,0,0,.6)}70%,100%{box-shadow:0 0 0 16px rgba(166,217,215,0),0 8px 24px -10px rgba(0,0,0,.6)}}
 .static-copy{display:none}
 @media (max-height:560px){.end-cue{display:none}}
-@media (prefers-reduced-motion:reduce){.end-cue.nudge{animation:none}}
+@media (prefers-reduced-motion:reduce){.end-cue .cue-line::after{animation:none;transform:none}}
 
 /* static hero: phones, portrait tablets, touch portrait, landscape phones, reduced motion */
 @media (max-width:720px),(orientation:portrait) and (max-width:1024px),(orientation:portrait) and (pointer:coarse),(orientation:landscape) and (pointer:coarse) and (max-height:560px),(prefers-reduced-motion:reduce){
@@ -224,7 +225,7 @@ p{margin:0 0 14px}
   .static-copy .hero-h{max-width:13ch}
   .static-copy .hero-sub{max-width:36ch}
   .static-copy .btn{text-shadow:none}
-  .end-cue{display:inline-flex;opacity:1;pointer-events:auto;bottom:18px;min-height:50px;font-size:16px}
+  .end-cue{display:flex;opacity:1;pointer-events:auto;bottom:14px}
   .static-copy{bottom:max(92px,11vh)}
 }
 /* static hero on wide screens (reduced motion): same room rule as the settle, the glamping stays clear */

@@ -181,12 +181,7 @@ if (hero) {
     const range = hero.offsetHeight - innerHeight;
     scrollTo({ top: hero.offsetTop + next * range, behavior: reduced ? 'auto' : 'smooth' });
   });
-  // nobody scrolled in the usability test: after a few idle seconds at the top, the pill pulses (rev 155: no bubble above it)
-  if (endCue) {
-    const nudge = setTimeout(() => { if (scrollY < 40) endCue.classList.add('nudge'); }, 4500);
-    const calm = () => { if (scrollY > 40) { clearTimeout(nudge); endCue.classList.remove('nudge'); removeEventListener('scroll', calm); } };
-    addEventListener('scroll', calm, { passive: true });
-  }
+  // rev 161: no idle nudge any more; the cue's line moves all the time (site.css)
 
   new IntersectionObserver(es => { heroOnScreen = es[0].isIntersecting; if (heroOnScreen && scrubOn) onScroll(); }).observe(hero);
 

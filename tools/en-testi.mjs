@@ -36,7 +36,6 @@ export const MARKUP = [
   ['Oppure con la tua <em>attrezzatura</em>.', 'Or with your own <em>gear</em>.'],
   ['Ti teniamo la piazzola <em>giusta</em>.', "We'll save you the <em>right</em> pitch."],
   ['Oppure guarda <em>anche</em>...', 'Or take a look at <em>these</em> too...'],
-  ['Tre misure, da 2 a 6 <em>persone</em>.', 'Three sizes, for 2 to 6 <em>people</em>.'],
   ['Camping sotto i pini, in un bungalow di <em>legno</em>.', 'Camping under the pines, in a <em>wooden</em> bungalow.'],
   ['Bungalow, a <em>settimana</em>.', 'Bungalows, per <em>week</em>.'],
   ['I bungalow, dentro e <em>fuori</em>.', 'The bungalows, inside and <em>out</em>.'],

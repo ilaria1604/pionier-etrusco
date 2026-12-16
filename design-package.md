@@ -1559,3 +1559,20 @@ At the owner's request, the button goes back to its original place in `.walk-ui`
 - **Owner's request.** "Togli i prezzi dalle foto nell'header".
 - **Changed.** The tags on the three photos of the Strutture opening now show only the name: Glamping, Bungalow, Mobile home. The prices stay on the cards below. The three "· da €" texts are removed from `tools/en-testi.mjs`.
 - **Checked.** Italian and English at 1440 and 390, local and live: 3 tags with the name only, Piazzole still without tags, nothing wider than the screen, no script errors.
+
+### Rev 168: Bungalow opening with the three type cards straight under the title
+- **Owner's request.** The bungalow detail page had to change in its opening. From four previews (A like Strutture, B like Piazzole, C three photos under the title, D one big photo and three thumbnails), the owner said "fai la c ma direttamente con le 3 card".
+- **Opening (`.page-hero.ph-light.ph-top`, `typesTop` in `tools/gen-pages.mjs`).**
+  - Breadcrumbs: Home › Sistemazioni › Strutture › Bungalow.
+  - Title row: the label "Da 20 a 48 mq · fino a 6 posti" and the title "Bungalow" at the left, the lede at the right.
+  - No buttons in the opening: "Richiedi disponibilità" stays in the nav and the action bar.
+  - The nav is solid.
+- **Cards.** The "Quale scegliere" cards (Monolocale, Trilocale, Trilocale Superior) follow right under the title (`.d-choose.ch-top`).
+  - The section heading "Tre misure, da 2 a 6 persone" is removed; the section is labelled "Quale scegliere" for screen readers, and its English translation is removed.
+  - The cards themselves are unchanged: photos, gallery, prices, floor plan and calculator links, and the phone carousel.
+- **Gradient.** Water #B5DEDC to #C8E5E2 in the opening, then #C8E5E2 → #DCEBE7 → page sand behind the cards, ending under them. On the phone, the forced section padding is overridden so the cards stay close to the title.
+- **Unchanged.** Glamping and mobile home keep their photo opening.
+- **Checked.**
+  - Italian and English at 1440, 820 and 390: the first card starts 6–8 px under the opening and is in the first screen; 3 cards; breadcrumbs; nothing wider than the screen.
+  - Glamping, mobile home and Piazzole are unchanged.
+  - No script errors.

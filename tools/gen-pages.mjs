@@ -100,6 +100,8 @@ const PAGES = [
     title: 'Bungalow in legno a Montalto Marina · Camping Pionier Etrusco',
     desc: 'Bungalow in legno nella pineta di Montalto Marina: monolocale 20 mq, trilocale 28 mq e trilocale superior 48 mq, fino a 6 persone. Planimetrie e tariffe 2027.',
     heroImg: 'assets/foto/bung-cover.jpg', heroPos: '50% 50%',
+    // rev 168: light opening with the title and lede on top and the three type cards straight under them
+    typesTop: true, kicker: 'Da 20 a 48 mq · fino a 6 posti',
     h1: 'Bungalow',
     lede: 'Bungalow in legno immersi nella pineta secolare, fino a 6 persone, con tutti i comfort: cucina, bagno con doccia, veranda e aria condizionata.',
     facts: [['Da 20 a 48 mq', '#tipologie'], ['Fino a 6 posti', '#tipologie'], ['Da sabato a sabato', '#prezzi'], ['da € 350 a settimana', '#prezzi']], calc: 'mono,tri,sup5,sup6',
@@ -279,9 +281,10 @@ for (const P of PAGES) {
 
   // 2. which one (only when there is a real choice)
   const choose = P.types ? `
-<section class="detail d-choose" id="tipologie" aria-labelledby="tip-t">
+${P.typesTop ? `<section class="detail d-choose ch-top" id="tipologie" aria-label="${P.typesLabel}">
+  <div class="wrap">` : `<section class="detail d-choose" id="tipologie" aria-labelledby="tip-t">
   <div class="wrap">
-    <div data-reveal><p class="label rv" style="--i:0">${P.typesLabel}</p><h2 class="h2 rv" id="tip-t" style="--i:1">${P.typesH}</h2></div>
+    <div data-reveal><p class="label rv" style="--i:0">${P.typesLabel}</p><h2 class="h2 rv" id="tip-t" style="--i:1">${P.typesH}</h2></div>`}
     <div class="choose${single ? ' single' : P.types.length === 2 ? ' two' : ''}">${P.types.map(t => {
       const ph = t.photos.map(x => [`assets/foto/${x[0]}`, x[1]]);
       const start = Math.max(0, t.photos.findIndex(x => x[0] === t.cover));
@@ -364,6 +367,14 @@ ${P.mosaic ? `<section class="page-hero ph-light" aria-labelledby="page-t">
       <div class="cta-row"><a class="btn line" href="#tipologie">Vedi dettagli</a></div>
     </div>
     <div class="ph-mosaic m4" aria-hidden="true">${P.mosaic.map(([f, pos]) => `<span><img src="assets/foto/${f}.jpg" alt="" style="object-position:${pos}"></span>`).join('')}</div>
+    </div>
+  </div>
+</section>` : P.typesTop ? `<section class="page-hero ph-light ph-top" aria-labelledby="page-t">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Percorso"><ol><li><a href="index.html">Home</a></li><li><a href="index.html#sistemazioni">Sistemazioni</a></li><li><a href="strutture.html">Strutture</a></li><li aria-current="page">${P.h1}</li></ol></nav>
+    <div class="ph-head">
+      <div><p class="label">${P.kicker}</p><h1 id="page-t">${P.h1}</h1></div>
+      <p class="lede">${P.lede}</p>
     </div>
   </div>
 </section>` : `<section class="page-hero" data-nav-over aria-labelledby="page-t">

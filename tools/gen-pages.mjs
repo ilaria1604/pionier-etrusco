@@ -479,7 +479,7 @@ ${FOOT}
   };
   const hubTile = k => {
     const u = UNITS[k];
-    return `<a href="${u.href}"><img src="assets/foto/${OUTSIDE[k][0]}.jpg" alt="" style="object-position:${OUTSIDE[k][1]}"><span class="tag">${u.title} · da ${u.price[0]}</span></a>`;
+    return `<a href="${u.href}"><img src="assets/foto/${OUTSIDE[k][0]}.jpg" alt="" style="object-position:${OUTSIDE[k][1]}"><span class="tag">${u.title}</span></a>`; // rev 167: no prices on the opening photos
   };
   const hubCard = (k, i) => {
     const u = UNITS[k], [f, pos, alt] = INSIDE[k];

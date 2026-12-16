@@ -1554,3 +1554,8 @@ At the owner's request, the button goes back to its original place in `.walk-ui`
   - the `.hub-row` rules and the "Scopri i …" texts are removed.
 - **Gradient (Strutture only).** The opening goes from water #B5DEDC to a paler water #D3EBE8. The list section (`.hub-list`) carries on from #D3EBE8 through #E6EEE8 to the page sand, and ends there, above the dark band. Piazzole keeps its gradient inside the opening.
 - **Checked.** Italian and English at 1440, 820 and 390: 3 cards loaded (one row on desktop, two columns on tablet, carousel on phone), the two gradients meet on the same colour, nothing wider than the screen, no script errors.
+
+### Rev 167: no prices on the Strutture opening photos
+- **Owner's request.** "Togli i prezzi dalle foto nell'header".
+- **Changed.** The tags on the three photos of the Strutture opening now show only the name: Glamping, Bungalow, Mobile home. The prices stay on the cards below. The three "· da €" texts are removed from `tools/en-testi.mjs`.
+- **Checked.** Italian and English at 1440 and 390, local and live: 3 tags with the name only, Piazzole still without tags, nothing wider than the screen, no script errors.

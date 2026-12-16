@@ -1515,3 +1515,11 @@ At the owner's request, the button goes back to its original place in `.walk-ui`
   - Italian and English at 1440 and 390: the opening is light and the nav solid; the mosaics load 3/3 and 4/4; Strutture has 3 tags and Piazzole none; Strutture has 3 rows with the right links; nothing is wider than the screen.
   - The other detail pages are unchanged.
   - No script errors.
+
+### Rev 163: one button in the light openings, "Vedi dettagli"
+- **Owner's request.** Leave only one button, "Vedi dettagli", in the outline style, also in Strutture. The owner chose this from three options: "Vedi dettagli" filled, outline, or "Richiedi disponibilità" alone.
+- **Changed.** In the Piazzole and Strutture openings, "Richiedi disponibilità" is removed. It stays in the nav and in the action bar at the bottom. The second button becomes "Vedi dettagli" (`btn line`):
+  - on Piazzole it goes to the kinds of pitch (`#tipologie`);
+  - on Strutture it goes to the list (`#elenco`).
+- **English.** "See details" is added; "Vedi le strutture" is no longer used, so its translation is removed.
+- **Checked.** Italian and English at 1440 and 390: one button and the mosaics loaded; nothing is wider than the screen; no script errors.

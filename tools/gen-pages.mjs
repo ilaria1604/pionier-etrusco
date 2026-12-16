@@ -69,7 +69,8 @@ const PAGES = [
     title: 'Piazzole e camper stop a Montalto Marina · Camping Pionier Etrusco',
     desc: 'Piazzole ombreggiate per camper, roulotte e tende nella pineta di Montalto Marina, a 100 metri dal mare. Area camper stop pet friendly. Tariffe 2027.',
     heroImg: 'assets/foto/piaz-11.jpg', heroPos: '50% 45%',
-    // rev 162: the light opening (proposal B), with a small mosaic of photos on the right, no tags on them
+    // rev 162: the light opening (proposal B), with a small mosaic of photos on the right, no tags on them;
+    // rev 163: one button only, "Vedi dettagli" (line style), down to the kinds of pitch; Richiedi disponibilità stays in the nav and the action bar
     kicker: 'A 100 metri dal mare',
     mosaic: [['piazzole-pineta', '50% 60%'], ['piazzola-tenda', '50% 60%'], ['piazzola-camper', '50% 55%'], ['viale-camper', '50% 60%']],
     h1: 'Piazzole',
@@ -363,7 +364,7 @@ ${P.mosaic ? `<section class="page-hero ph-light" aria-labelledby="page-t">
       <p class="label">${P.kicker}</p>
       <h1 id="page-t">${P.h1}</h1>
       <p class="lede">${P.lede}</p>
-      <div class="cta-row"><a class="btn" href="${ask(P.pick)}">Richiedi disponibilità</a><a class="btn line" href="#prezzi">Vedi i prezzi</a></div>
+      <div class="cta-row"><a class="btn line" href="#tipologie">Vedi dettagli</a></div>
     </div>
     <div class="ph-mosaic m4" aria-hidden="true">${P.mosaic.map(([f, pos]) => `<span><img src="assets/foto/${f}.jpg" alt="" style="object-position:${pos}"></span>`).join('')}</div>
   </div>
@@ -530,7 +531,7 @@ ${NAV(H.key)}
       <p class="label">Trovi tutto pronto</p>
       <h1 id="page-t">Strutture</h1>
       <p class="lede">Bungalow in legno, glamping su due piani e mobile home nuove, nella pineta a 3 minuti dal mare. Trovi tutto pronto.</p>
-      <div class="cta-row"><a class="btn" href="index.html#richiesta">Richiedi disponibilità</a><a class="btn line" href="#elenco">Vedi le strutture</a></div>
+      <div class="cta-row"><a class="btn line" href="#elenco">Vedi dettagli</a></div>
     </div>
     <div class="ph-mosaic m3">${['glamping', 'bungalow', 'home'].map(hubTile).join('')}</div>
   </div>

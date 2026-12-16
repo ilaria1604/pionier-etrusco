@@ -1,5 +1,5 @@
 #!/bin/sh
-# Publish the REAL site (www.campingpionieretrusco.com, on Netlify). Rev 173.
+# Publish the REAL site (campingpionieretrusco.com, without www since rev 175, on Netlify). Rev 173.
 # Builds dist/ for the real address and commits it to the "produzione" branch, then pushes it.
 # Netlify publishes that branch as it is, with no build step. Each Netlify deploy costs credits
 # (about 20 a month on the free plan), so this runs only when the owner asks to publish on the real site;
@@ -7,7 +7,7 @@
 # Usage: sh tools/publish-sito.sh
 set -e
 cd "$(dirname "$0")/.."
-URL=https://www.campingpionieretrusco.com
+URL=https://campingpionieretrusco.com
 NODE=$(command -v node || echo "$HOME/.local/node/bin/node")
 
 "$NODE" tools/gen-en.mjs

@@ -1622,3 +1622,6 @@ At the owner's request, the button goes back to its original place in `.walk-ui`
 
 ### Rev 174
 Controllo del sito su Netlify (campingpionieretrusco.netlify.app) prima di comprare il dominio: 14 pagine IT/EN, 335 risorse, 73 redirect, 404, robots e sitemap a posto. Corretto gen-en: anche srcset prende ../ (la foto di sfondo della richiesta su telefono, in inglese, dava 404).
+
+### Rev 175
+Indirizzo principale senza www, per scelta della titolare: il sito vero si costruisce su https://campingpionieretrusco.com (canonical, og:url, hreflang, sitemap, robots). Netlify manda www al dominio senza www. Il redirect da WordPress va verso https://campingpionieretrusco.com/$1.

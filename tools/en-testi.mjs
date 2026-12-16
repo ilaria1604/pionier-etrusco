@@ -94,7 +94,7 @@ export const TEXT = {
   'Come il Camping Pionier Etrusco tratta i dati di chi visita il sito e di chi invia una richiesta, e quali cookie usa.': 'How Camping Pionier Etrusco handles the data of people who visit the site and send a request, and which cookies it uses.',
 
   // home page: opening
-  'Le sistemazioni': 'The accommodation', 'sotto una pineta a 3 minuti dal mare.': 'under a pine wood 3 minutes from the sea.', 'Scopri il camping': 'Discover the campsite',
+  'Le sistemazioni': 'The accommodation', 'sotto una pineta a 3 minuti dal mare.': 'under a pine wood 3 minutes from the sea.', 'Scorri': 'Scroll',
   'La nostra storia · dal 1953': 'Our story · since 1953',
   'Il Camping Pionier Etrusco nasce nel 1953 nella pineta di Montalto Marina. Oggi siamo alla terza generazione: per la nostra famiglia, più che un lavoro, è una passione e uno stile di vita.': 'Camping Pionier Etrusco was founded in 1953 in the pine wood of Montalto Marina. Today we are the third generation: for our family it is more than a job, it is a passion and a way of life.',
   'Il nostro obiettivo è semplice: che il Pionier Etrusco diventi il vostro camping, quello a cui tornare ogni estate. Ci trovate alla reception, al bar, tra le piazzole, pronti a consigliarvi una spiaggia o una gita.': 'Our goal is simple: for Pionier Etrusco to become your campsite, the one you come back to every summer. You will find us at reception, at the bar and among the pitches, ready to suggest a beach or a day trip.',

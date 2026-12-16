@@ -1480,3 +1480,16 @@ At the owner's request, the button goes back to its original place in `.walk-ui`
 - **Removed.** The `.divider` block between the hero and Sistemazioni in `index.html`; the English page is rebuilt. Sistemazioni keeps its own 110 px top padding (72 px from the hero to its label on a phone).
 - **Kept.** The `.divider.mid` wave between Chi siamo and Domande frequenti, still drawn by `site.js`, and the `.divider` styles it uses.
 - **Checked.** Italian and English at 1440 px and 390 px: Sistemazioni follows the opening directly, the FAQ wave is drawn. No script errors.
+
+### Rev 161: a minimal "Scorri" cue in place of the "Scopri il camping" pill
+- **Owner's request.** In place of the "Scopri il camping" pill at the bottom of the opening, "Scorri" with a line, something more minimal.
+- **Changed.**
+  - `index.html`: the cue is now `<span class="cue-t">Scorri</span><span class="cue-line">` (English "Scroll" in `tools/en-testi.mjs`, replacing "Discover the campsite").
+  - `site.css`: no pill, background, border or arrow. A small uppercase "Scorri" (12 px, tracking .26em, light sand) sits over a 1 × 56 px line in faint light sand. A light sand segment runs down the line every 2.4 s; the line holds still with reduced motion. The link area is about 92 × 90 px, centred at the bottom (20 px up, 14 px on the static opening).
+  - The idle nudge (pulse ring) and its CSS and JS are removed, along with the unused `cue` keyframes.
+- **Kept.** A click still moves the story to the next phrase and, from the last one, to Sistemazioni. Phones under 720 px still show no cue.
+- **Checked.**
+  - Italian and English at 1440 px (scroll opening) and 768 × 1024 (static opening): shown, centred, animated.
+  - With reduced motion: still.
+  - A click moves to step 2.
+  - No script errors.

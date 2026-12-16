@@ -1604,3 +1604,8 @@ At the owner's request, the button goes back to its original place in `.walk-ui`
 - **Change.** The footer line on every page now reads "© Camping Pionier Etrusco · P. IVA 01513620565 · REA 90814 · Capitale sociale € 25.822,84" (English: "VAT no. … · REA 90814 · Share capital € 25,822.84"). Non-breaking spaces keep each label with its number on phones.
 - **Already there.** "Privacy e cookie" leads to `privacy.html`. The "Preferenze cookie" button appears only on campingpionieretrusco.it, together with the cookie banner (rev 80).
 - **Checked.** Home, Bungalow and English home at 1440 and 390: nothing wider than the screen; no label split from its number.
+
+### Rev 172: credit line in the footer
+- **Owner's request.** "sotto scrivi powered by ladylana & seralfa".
+- **Change.** Under the company details (© · P. IVA · REA · capital), every page now shows "Powered by ladylana & seralfa". It is the same text in English, in plain text with no link and slightly dimmer (`.foot .firma .by`, opacity .7). The two lines are wrapped in `.foot .firma`, a column.
+- **Checked.** Home, Bungalow and English home at 1440 and 390: nothing wider than the screen.

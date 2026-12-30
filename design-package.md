@@ -1671,3 +1671,6 @@ Calcolo del prezzo: negli stessi browser il menu "Sistemazione" era alto 30px (2
 Telefono: tolta la barra fissa in basso ("Chiama" o "Prezzi", più "Richiedi disponibilità") da tutte le pagine, in italiano e inglese, anche con il telefono di lato. "Richiedi disponibilità" resta dentro le pagine: apertura della home, scheda della mappa, risultato del calcolo, chiusura delle pagine delle sistemazioni; mai due volte nella stessa schermata. La barra in alto non lo riprende (solo Privacy e Regolamento, che non hanno un tasto loro, lo tengono lì). Il piè di pagina perde lo spazio vuoto che serviva alla barra.
 
 Computer e tablet invariati: nelle pagine delle sistemazioni la barra c'è ancora e compare dopo il primo scorrimento.
+
+### Rev 188
+Listino `assets/tariffe-2027.pdf`: la cassa di pomeriggio chiude alle 20:00 (prima 20:30) su tutte e quattro le pagine, come nel regolamento, per scelta della titolare. Cambiate solo quelle quattro righe, dentro il PDF: prezzi, stagioni, impaginazione e nome del file sono gli stessi. Se arriva un nuovo PDF fatto da Excel, controllare questo orario: il file Excel di partenza potrebbe avere ancora 20:30. L'intestazione del listino riporta ancora il vecchio indirizzo www.campingpionieretrusco.it.

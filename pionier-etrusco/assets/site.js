@@ -705,19 +705,25 @@ if (actbar) {
   const hideOn = $$(actbar.dataset.hide || '.page-hero, .cta-band, .foot');
   const seen = new Set();
   // rev 180: on phones "Richiedi disponibilità" is on screen once at most. The header has none there (site.css),
-  // and the bar steps aside while the page shows its own, a little before it slides under the bar.
+  // and the bar steps aside while the page shows its own. It leaves 200px early, so a fast swipe never shows both (rev 181).
   const phone = matchMedia('(max-width:720px),(max-height:500px) and (pointer:coarse)');
   const askInPage = () => phone.matches && $$('main a[href*="#form"]').some(a => {
     if (!a.getClientRects().length) return false;
     const r = a.getBoundingClientRect();
-    return r.bottom > 56 && r.top < innerHeight + 60;
+    return r.bottom > -140 && r.top < innerHeight + 200;
   });
   const setBar = () => actbar.classList.toggle('show', (hideOn.length ? seen.size === 0 : scrollY > 8 || phone.matches) && !askInPage());
   let barTick = false;
   const barSoon = () => { if (!barTick) { barTick = true; requestAnimationFrame(() => { barTick = false; setBar(); }); } };
   ['scroll', 'resize'].forEach(ev => addEventListener(ev, barSoon, { passive: true }));
-  // the price calculator and the map card add or remove their own button without any scrolling
-  $$('.calc-wrap, .cmap-sec').forEach(el => new MutationObserver(barSoon).observe(el, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'data-step', 'class'] }));
+  // the page can also move without any scrolling: a panel that opens or closes, a photo that loads
+  if ('ResizeObserver' in window) new ResizeObserver(barSoon).observe(document.body);
+  // the price calculator and the map card add their own button all at once: the bar leaves in that same instant, with no slide
+  const swap = () => {
+    if (!askInPage() || !actbar.classList.contains('show')) { barSoon(); return; }
+    actbar.style.transition = 'none'; setBar(); actbar.getBoundingClientRect(); actbar.style.transition = '';
+  };
+  $$('.calc-wrap, .cmap-sec').forEach(el => new MutationObserver(swap).observe(el, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'data-step', 'class'] }));
   const io = new IntersectionObserver(es => {
     es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target));
     setBar();

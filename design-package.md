@@ -1640,3 +1640,6 @@ Telefono e tablet: al posto del tasto con la scritta "Menu" c'è l'icona con le 
 
 ### Rev 180
 Telefono: "Richiedi disponibilità" compare una sola volta per schermata. Tolto dalla barra in alto (resta nelle pagine senza barra in basso: Privacy e Regolamento); la barra in basso si nasconde quando la pagina mostra già il suo tasto (chiusura, scheda della mappa, risultato del listino). Nelle pagine interne la barra in basso c'è da subito. Computer invariato.
+
+### Rev 181
+Telefono: i due "Richiedi disponibilità" non stanno insieme nemmeno per un attimo. Prima, passando in fretta sul riquadro finale, la barra in basso impiegava mezzo secondo a uscire (circa 0,15 s con due tasti). Ora esce 200px prima e in 0,12 s; quando il listino mostra il prezzo sparisce subito. Misurato con scorrimenti a 800 e 2500 px/s: 0 ms insieme.

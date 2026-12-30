@@ -1673,4 +1673,12 @@ Telefono: tolta la barra fissa in basso ("Chiama" o "Prezzi", più "Richiedi dis
 Computer e tablet invariati: nelle pagine delle sistemazioni la barra c'è ancora e compare dopo il primo scorrimento.
 
 ### Rev 188
-Listino `assets/tariffe-2027.pdf`: la cassa di pomeriggio chiude alle 20:00 (prima 20:30) su tutte e quattro le pagine, come nel regolamento, per scelta della titolare. Cambiate solo quelle quattro righe, dentro il PDF: prezzi, stagioni, impaginazione e nome del file sono gli stessi. Se arriva un nuovo PDF fatto da Excel, controllare questo orario: il file Excel di partenza potrebbe avere ancora 20:30. L'intestazione del listino riporta ancora il vecchio indirizzo www.campingpionieretrusco.it.
+Listino `assets/tariffe-2027.pdf`: la cassa di pomeriggio chiude alle 20:00 (prima 20:30) su tutte e quattro le pagine, come nel regolamento, per scelta del campeggio. Cambiate solo quelle quattro righe, dentro il PDF: prezzi, stagioni, impaginazione e nome del file sono gli stessi. Se arriva un nuovo PDF fatto da Excel, controllare questo orario: il file Excel di partenza potrebbe avere ancora 20:30. L'intestazione del listino riporta ancora il vecchio indirizzo www.campingpionieretrusco.it.
+
+### Rev 189
+Quattro modifiche approvate dal campeggio.
+
+1. **Date del modulo su Android.** Le caselle Arrivo e Partenza vuote mostrano la stessa icona del calendario di iPhone. L'icona sta una volta sola in `--cal` (`site.css`). Sui computer touch, dove Chrome ha già la sua, quella del browser diventa invisibile e sta sopra la nostra, così il tocco apre ancora il calendario. Computer con il mouse: niente di cambiato.
+2. **Menu.** Strutture viene prima di Piazzole, come nelle card della home: barra in alto e menu con le tre linee, tutte le pagine, italiano e inglese. Il piè di pagina è rimasto com'era.
+3. **"Richiedi disponibilità" nel menu del telefono** (`.menu-ask`). Sta in fondo e resta sempre in vista; se lo schermo è basso scorrono le voci. Il menu aperto riempie lo schermo, così sotto non si vede un secondo tasto. Sotto i 740px di altezza le voci sono più vicine (48px invece di 58) e si vedono tutte e dieci. Privacy e Regolamento hanno già il tasto nella barra in alto e nel menu non lo ripetono. Tablet e computer: niente di cambiato.
+4. **Listino PDF.** L'intestazione delle quattro pagine riporta campingpionieretrusco.com al posto di www.campingpionieretrusco.it. Il file Excel di partenza potrebbe avere ancora il vecchio indirizzo e le 20:30: controllare tutti e due se arriva un PDF nuovo.

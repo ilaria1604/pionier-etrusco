@@ -192,8 +192,8 @@ const NAV = cur => `<header class="nav" id="nav">
   <a class="brand" href="index.html" aria-label="Camping Pionier Etrusco, pagina principale"><span class="mark" aria-hidden="true"></span><span class="name">Pionier Etrusco</span></a>
   <nav aria-label="Principale">
     <ul class="links">
-      <li><a href="piazzole.html">Piazzole</a></li>
       <li><a href="strutture.html">Strutture</a></li>
+      <li><a href="piazzole.html">Piazzole</a></li>
       <li><a href="index.html#mappa">Mappa</a></li>
       <li><a href="index.html#tariffe">Tariffe</a></li>
       <li><a href="index.html#servizi">Servizi</a></li>
@@ -209,8 +209,8 @@ const NAV = cur => `<header class="nav" id="nav">
 </header>
 <div class="menu" id="menu">
   <ul>
-    <li><a href="piazzole.html">Piazzole</a></li>
     <li><a href="strutture.html">Strutture</a></li>
+    <li><a href="piazzole.html">Piazzole</a></li>
     <li><a href="index.html#mappa">Mappa</a></li>
     <li><a href="index.html#tariffe">Tariffe</a></li>
     <li><a href="index.html#servizi">Servizi</a></li>
@@ -220,6 +220,7 @@ const NAV = cur => `<header class="nav" id="nav">
     <li><a href="index.html#richiesta">Contatti</a></li>
     <li><a href="en/${cur}.html" hreflang="en" lang="en">English</a></li>
   </ul>
+  <div class="menu-ask"><a class="btn" href="index.html#form">Richiedi disponibilità</a></div>
 </div>`;
 
 const FOOT = `<footer class="foot">

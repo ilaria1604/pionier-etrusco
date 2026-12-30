@@ -1661,3 +1661,8 @@ Regolamento, art. 4: la cassa di pomeriggio è aperta dalle 16:00 alle 20:00 (pr
 Home, "Scegli il tuo modo di fare camping": prima la card Strutture, poi Piazzole, in italiano e inglese. Su computer Strutture sta a sinistra (resta la più larga) e apre le tre scelte verso destra, Piazzole sta a destra e apre verso sinistra; su telefono e tablet Strutture è sopra. L'ordine nel menu non cambia.
 
 Telefono e tablet: aprendo una card mentre l'altra, sopra, si chiude, quella toccata resta ferma sotto il dito (prima saltava in alto e la foto finiva sotto la barra). Poi la pagina scorre finché le scelte aperte si vedono tra la barra in alto e quella in basso; se sono più alte dello schermo, si parte dall'inizio.
+
+### Rev 186
+Modulo di richiesta: su iPhone, iPad e Safari per Mac la data scelta in Arrivo e Partenza stava contro il bordo alto della casella; ora è al centro come negli altri campi (spazio sopra e sotto 18 e 20px, prima 5 e 33). La regola vale solo per Safari: in Chrome per computer sposterebbe l'icona del calendario accanto alla data. Su Android e su computer la data era già al centro. L'invio del modulo non cambia.
+
+Calcolo del prezzo: negli stessi browser il menu "Sistemazione" era alto 30px (26 su Mac) invece di 54; ora ha la stessa altezza ovunque.

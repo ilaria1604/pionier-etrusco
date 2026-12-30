@@ -754,6 +754,9 @@ p{margin:0 0 14px}
 .f input[type=date]{text-align:left}
 .f input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
 .f input[type=date]:invalid::-webkit-datetime-edit{color:var(--text-secondary)}
+/* rev 186: Safari (iPhone, iPad, Mac) writes the date against the top edge of the box unless the field is flex;
+   only for Safari, because in Chrome flex pulls the calendar icon next to the date */
+@supports (font:-apple-system-body){.f input[type=date]{display:flex;align-items:center}}
 /* iPhone and iPad show nothing in an empty date field: a calendar icon says what goes in it */
 @supports (-webkit-touch-callout:none){.f input[type=date]{padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300807E' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='15' rx='2'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:20px 20px}}
 /* fields filled in by the browser keep the same colours */
@@ -1016,7 +1019,7 @@ p{margin:0 0 14px}
 .fld+.fld{margin-top:18px}
 .fld2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:16px}
 .fld2 .fld+.fld{margin-top:4px}
-.calc select,.calc input[type=date]{width:100%;min-height:54px;padding:0 12px;border-radius:12px;border:1.5px solid rgba(106,87,75,.35);background:#fff;font:500 16.5px var(--f-body);color:var(--text-primary)}
+.calc select,.calc input[type=date]{width:100%;height:54px;min-height:54px;padding:0 12px;border-radius:12px;border:1.5px solid rgba(106,87,75,.35);background:#fff;font:500 16.5px var(--f-body);color:var(--text-primary)}
 .calc select:disabled{background:#F3EEE7;color:var(--text-secondary);border-style:dashed}
 .calc select:focus,.calc input[type=date]:focus{outline:2px solid var(--accent-bright);outline-offset:1px;border-color:var(--accent)}
 .stepper{display:inline-flex;align-items:center;gap:6px}

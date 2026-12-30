@@ -23,8 +23,8 @@ const tr = raw => {
   let m;
   if ((m = RANGE.exec(k))) return m[2] ? `from ${m[1]} ${MONTHS[m[2]]} to ${m[3]} ${MONTHS[m[4]]}` : `from ${m[1]} to ${m[3]} ${MONTHS[m[4]]}`;
   if ((m = /^Ingrandisci: (.+)$/.exec(k))) return 'Enlarge: ' + tr(m[1]);
-  if ((m = /^Video: (.+)\. Tocca per mettere in pausa o riprendere$/.exec(k))) return `Video: ${tr(m[1])}. Tap to pause or resume`;
-  if ((m = /^Video (.+)\. Tocca per mettere in pausa o riprendere$/.exec(k))) return `${tr('Video ' + m[1])}. Tap to pause or resume`;
+  if ((m = /^Video: (.+)\. Tocca per ingrandire$/.exec(k))) return `Video: ${tr(m[1])}. Tap to enlarge`;
+  if ((m = /^Video (.+)\. Tocca per ingrandire$/.exec(k))) return `${tr('Video ' + m[1])}. Tap to enlarge`;
   if ((m = /^(\d+) foto$/.exec(k))) return m[1] + ' photos';
   if ((m = /^Guarda le (\d+) foto (?:del |della |dell')(.+)$/.exec(k))) return `See the ${m[1]} photos of the ${tr(m[2])}`;
   if ((m = /^(.+): guarda le foto \((\d+)\)$/.exec(k))) return `${tr(m[1])}: see the photos (${m[2]})`;

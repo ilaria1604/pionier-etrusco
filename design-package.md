@@ -1643,3 +1643,6 @@ Telefono: "Richiedi disponibilità" compare una sola volta per schermata. Tolto 
 
 ### Rev 181
 Telefono: i due "Richiedi disponibilità" non stanno insieme nemmeno per un attimo. Prima, passando in fretta sul riquadro finale, la barra in basso impiegava mezzo secondo a uscire (circa 0,15 s con due tasti). Ora esce 200px prima e in 0,12 s; quando il listino mostra il prezzo sparisce subito. Misurato con scorrimenti a 800 e 2500 px/s: 0 ms insieme.
+
+### Rev 182
+Foto aperte: sotto non c'è più la descrizione, resta solo il contatore "1 di N" (la descrizione rimane nel testo alternativo, per i lettori di schermo). I video di "Il camping, dal vivo." e quelli nelle gallerie delle pagine interne si aprono in grande al clic, nella stessa finestra delle foto: su telefono a tutto schermo, muti e in ciclo come nelle schede, con frecce, dito e tastiera per passare da uno all'altro; un tocco sul video aperto lo mette in pausa. Mentre un video è aperto le schede dietro si fermano. Corretto anche lo scorrimento col dito tra le foto aperte, che sui telefoni non cambiava foto (`touch-action`), e "Chiudi" resta sempre sullo schermo, anche con il telefono in orizzontale.

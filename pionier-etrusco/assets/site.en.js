@@ -537,19 +537,40 @@ $$('.q button').forEach(b => b.addEventListener('click', () => {
   b.closest('.q').classList.toggle('open', open);
 }));
 
-/* ---------- lightbox: galleries, type cards, story, services and beaches open their photos here ---------- */
+/* ---------- lightbox: galleries, type cards, story, services, beaches and videos open here ---------- */
 const lb = $('#lightbox');
+let openMedia = () => {};
 if (lb && lb.showModal) {
-  const big = $('img', lb), cap = $('.lb-cap', lb), count = $('.lb-count', lb);
-  let items = [], cur = 0;
+  const big = $('img', lb), count = $('.lb-count', lb), prev = $('.prev', lb), next = $('.next', lb);
+  // rev 182: the videos open here too, large, silent and looping like their cards; a tap pauses and resumes
+  const film = document.createElement('div');
+  film.className = 'lb-film'; film.hidden = true; film.tabIndex = 0; film.setAttribute('role', 'button');
+  film.innerHTML = '<video loop playsinline disablepictureinpicture></video><div class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></div>';
+  big.after(film);
+  const clip = $('video', film);
+  clip.muted = true;
+  const mark = () => film.classList.toggle('playing', !clip.paused);
+  const run = () => { const p = clip.play(); mark(); if (p) p.catch(mark); };
+  clip.addEventListener('play', mark); clip.addEventListener('pause', mark);
+  let items = [], cur = 0, swiped = false;
+  // the words about a photo are no longer written under it (rev 182): they stay as its alt text
   const show = i => {
     cur = (i + items.length) % items.length;
-    big.src = items[cur].src; big.alt = items[cur].alt || '';
-    if (cap) cap.textContent = items[cur].alt || '';
+    const it = items[cur], isFilm = !!it.poster;
+    lb.classList.toggle('is-film', isFilm); big.hidden = isFilm; film.hidden = !isFilm;
+    if (isFilm) { clip.poster = it.poster; clip.src = it.src; film.setAttribute('aria-label', it.alt + '. Tap to pause or resume'); run(); }
+    else { big.src = it.src; big.alt = it.alt || ''; }
+    lb.setAttribute('aria-label', isFilm ? 'Enlarged video' : 'Enlarged photo');
+    prev.setAttribute('aria-label', isFilm ? 'Previous video' : 'Previous photo');
+    next.setAttribute('aria-label', isFilm ? 'Next video' : 'Next photo');
     if (count) count.textContent = items.length > 1 ? `${cur + 1} of ${items.length}` : '';
     lb.classList.toggle('single', items.length < 2);
   };
-  const openPhotos = (list, i = 0) => { items = list; show(i); if (!lb.open) lb.showModal(); };
+  const pauseOrRun = () => { if (clip.paused) run(); else clip.pause(); };
+  film.addEventListener('click', () => { if (!swiped) pauseOrRun(); });
+  film.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pauseOrRun(); } });
+  lb.addEventListener('close', () => { if (!film.hidden) { clip.pause(); clip.removeAttribute('src'); clip.load(); } });
+  const openPhotos = openMedia = (list, i = 0) => { items = list; show(i); if (!lb.open) lb.showModal(); };
   // detail page galleries: each gallery browses its own photos
   $$('.gallery').forEach(g => {
     const btns = $$('button', g);
@@ -573,14 +594,14 @@ if (lb && lb.showModal) {
     openPhotos(JSON.parse(t.dataset.photos).map(([src, alt]) => ({ src, alt })), +(t.dataset.start || 0));
   });
   $('.close', lb).addEventListener('click', () => lb.close());
-  $('.prev', lb).addEventListener('click', () => show(cur - 1));
-  $('.next', lb).addEventListener('click', () => show(cur + 1));
+  prev.addEventListener('click', () => show(cur - 1));
+  next.addEventListener('click', () => show(cur + 1));
   lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
   lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
-  // swipe on touch screens
+  // swipe on touch screens (site.css leaves the sideways drag to this script)
   let sx = null;
-  lb.addEventListener('pointerdown', e => { sx = e.clientX; });
-  lb.addEventListener('pointerup', e => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 50 && items.length > 1) show(cur + (dx < 0 ? 1 : -1)); });
+  lb.addEventListener('pointerdown', e => { sx = e.clientX; swiped = false; });
+  lb.addEventListener('pointerup', e => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 50 && items.length > 1) { swiped = true; show(cur + (dx < 0 ? 1 : -1)); } });
 }
 
 /* ---------- in-page links: photos loading above the target can shift the page mid-scroll, so re-align once it settles ---------- */
@@ -734,16 +755,21 @@ if (actbar) {
   if (!hideOn.length) setBar();
 }
 
-/* ---------- reels: silent vertical clips, loaded near the viewport, playing only while visible ---------- */
+/* ---------- reels: silent vertical clips, loaded near the viewport, playing only while visible; a tap opens them large ---------- */
 const reels = $$('.reel video');
 if (reels.length) {
   const load = v => { if (!v.poster && v.dataset.poster) v.poster = v.dataset.poster; if (!v.src && v.dataset.src) { v.src = v.dataset.src; v.load(); } };
   const nearIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { load(e.target); nearIO.unobserve(e.target); } }), { rootMargin: '400px 400px' });
-  const playIO = new IntersectionObserver(es => es.forEach(e => {
-    const v = e.target;
-    if (e.isIntersecting && e.intersectionRatio >= .55 && !reduced && !v.closest('.reel').classList.contains('paused-by-user')) { load(v); v.play().catch(() => {}); }
+  // the cards on screen play, unless one is open large, the tab is hidden or the visitor asked for less motion
+  const inView = new Set();
+  const sync = () => reels.forEach(v => {
+    if (inView.has(v) && !reduced && !document.hidden && !(lb && lb.open)) { load(v); v.play().catch(() => {}); }
     else v.pause();
-  }), { threshold: [0, .55, 1] });
+  });
+  const playIO = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting && e.intersectionRatio >= .55) inView.add(e.target); else inView.delete(e.target); });
+    sync();
+  }, { threshold: [0, .55, 1] });
   reels.forEach(v => {
     v.muted = true;
     nearIO.observe(v); playIO.observe(v);
@@ -751,15 +777,16 @@ if (reels.length) {
     let lastW = -1;
     v.addEventListener('timeupdate', () => { if (!v.duration) return; const w = Math.round(v.currentTime / v.duration * 1000) / 1000; if (w !== lastW) { lastW = w; bar.style.transform = 'scaleX(' + w + ')'; } });
     card.addEventListener('click', () => {
-      load(v);
-      if (v.paused) { card.classList.remove('paused-by-user'); v.play().catch(() => {}); }
-      else { card.classList.add('paused-by-user'); v.pause(); }
+      const row = reels.filter(x => x.closest('.reels,.gallery') === v.closest('.reels,.gallery'));
+      openMedia(row.map(x => ({ src: x.dataset.src, poster: x.dataset.poster, alt: x.closest('.reel').getAttribute('aria-label').split('. ')[0] })), row.indexOf(v));
+      sync();
     });
     card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.click(); } });
     v.addEventListener('play', () => card.classList.add('playing'));
     v.addEventListener('pause', () => card.classList.remove('playing'));
   });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) reels.forEach(v => v.pause()); });
+  document.addEventListener('visibilitychange', sync);
+  if (lb) lb.addEventListener('close', sync);
   $$('.reels-nav').forEach(nav => {
     const track = document.getElementById(nav.dataset.track);
     const step = () => { const r = $('.reel', track); return r ? r.getBoundingClientRect().width + 16 : 280; };

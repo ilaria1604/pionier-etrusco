@@ -252,7 +252,7 @@ const SVG = {
   phone: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
 };
 const reelTile = r => `
-      <figure class="reel g-reel m-reel" tabindex="0" role="button" aria-label="Video: ${r[1]}. Tocca per mettere in pausa o riprendere">
+      <figure class="reel g-reel m-reel" tabindex="0" role="button" aria-label="Video: ${r[1]}. Tocca per ingrandire">
         <video muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" data-src="assets/video/${r[0]}.mp4" data-poster="assets/video/${r[0]}.jpg"></video>
         <div class="reel-bar" aria-hidden="true"><i></i></div>
         <div class="who" aria-hidden="true"><span></span>Pionier Etrusco</div>
@@ -455,7 +455,7 @@ ${FOOT}
 <dialog class="lightbox" id="lightbox" aria-label="Foto ingrandita">
   <button class="close" type="button">Chiudi</button>
   <img src="" alt="">
-  <p class="lb-foot"><span class="lb-cap"></span><span class="lb-count"></span></p>
+  <p class="lb-foot"><span class="lb-count"></span></p>
   <button class="nav-b prev" type="button" aria-label="Foto precedente"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
   <button class="nav-b next" type="button" aria-label="Foto successiva"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
 </dialog>

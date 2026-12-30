@@ -894,9 +894,9 @@ p{margin:0 0 14px}
 .reel .cap{position:absolute;left:0;right:0;bottom:0;padding:60px 14px 14px;background:linear-gradient(transparent,rgba(0,0,0,.7));color:var(--on-night)}
 .reel .cap b{display:block;font-family:var(--f-display);font-weight:700;font-size:21px;line-height:1.15}
 .reel .cap small{display:block;font-size:13px;color:var(--on-night);margin-top:2px}
-.reel .play{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(0,0,0,.35);backdrop-filter:blur(4px);display:grid;place-items:center;opacity:1;transition:opacity .35s var(--ease-out);pointer-events:none}
-.reel .play svg{width:22px;height:22px;fill:var(--on-night);margin-left:3px}
-.reel.playing .play{opacity:0}
+.reel .play,.lb-film .play{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(0,0,0,.35);backdrop-filter:blur(4px);display:grid;place-items:center;opacity:1;transition:opacity .35s var(--ease-out);pointer-events:none}
+.reel .play svg,.lb-film .play svg{width:22px;height:22px;fill:var(--on-night);margin-left:3px}
+.reel.playing .play,.lb-film.playing .play{opacity:0}
 @media (max-width:720px){.reel{width:62vw}}
 .reels.two{padding-inline:0;scroll-padding-inline:0}
 .reels.two .reel{width:clamp(200px,24vw,260px)}
@@ -975,11 +975,28 @@ p{margin:0 0 14px}
 .b-body .item-acts{margin-top:auto;padding-top:12px}
 .spiagge li.beach b{margin-bottom:0}
 
-/* lightbox caption and counter */
-.lightbox img{max-height:80vh}
-.lightbox .lb-foot{display:flex;justify-content:space-between;align-items:baseline;gap:18px;margin:12px 4px 0;color:var(--on-night);font-size:15.5px;line-height:1.4}
-.lightbox .lb-count{flex:none;font-family:var(--f-body);font-size:14px;color:var(--label)}
-.lightbox.single .nav-b{display:none}
+/* lightbox: only the counter is written under an open photo (rev 182). "Chiudi" always stays on screen, also with tall photos on phones */
+.lightbox{touch-action:pinch-zoom}
+.lightbox img{max-height:80vh;max-height:min(80vh,calc(100dvh - 160px));margin-inline:auto}
+.lightbox .lb-foot{margin:12px 4px 0;text-align:center;line-height:1.4}
+.lightbox .lb-count{font-family:var(--f-body);font-size:14px;color:var(--label)}
+.lightbox.single .nav-b,.lightbox.single .lb-foot,.lightbox img[hidden],.lb-film[hidden]{display:none}
+/* an open video: as tall as the window allows; on phones it takes the whole screen, with the buttons over it (rev 182) */
+.lb-film{position:relative;aspect-ratio:9/16;height:min(100vh - 160px,167vw,960px);height:min(100dvh - 160px,167vw,960px);margin-inline:auto;border-radius:12px;overflow:hidden;background:#0c120f;cursor:pointer}
+.lb-film video{display:block;width:100%;height:100%;object-fit:cover}
+@media (max-width:720px),(max-height:500px) and (pointer:coarse){
+  .lightbox.is-film{inset:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:#0c120f}
+  .is-film .lb-film{width:100%;height:100%;aspect-ratio:auto;border-radius:0}
+  .is-film .lb-film video{object-fit:contain}
+  .is-film .close{top:calc(12px + env(safe-area-inset-top));right:12px;z-index:1}
+  .is-film .lb-foot{position:absolute;top:calc(12px + env(safe-area-inset-top));left:12px;margin:0;padding:0 14px;border-radius:999px;background:rgba(8,12,10,.6);line-height:44px;pointer-events:none}
+  .is-film .lb-count{color:var(--on-night)}
+}
+/* phone held sideways: "Chiudi" goes to the corner of the screen, so the photo can use the whole height */
+@media (max-height:500px) and (pointer:coarse){
+  .lightbox img{max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px)}
+  .lightbox .close{position:fixed;top:12px;right:12px}
+}
 .lightbox .nav-b{width:52px;height:52px}
 
 /* price calculator: one card, three equal columns, every step visible from the start */

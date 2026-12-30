@@ -1634,3 +1634,6 @@ Telefono: toccare più volte di seguito + e − nel listino (o qualsiasi altro t
 
 ### Rev 178
 "Richiedi disponibilità" (barra, card, mappa, calcolo del listino, pagine interne) porta direttamente al modulo (`#form`), non più ai recapiti sopra. "Contatti" resta su `#richiesta`, con telefono, email e indirizzo.
+
+### Rev 179
+Telefono e tablet: al posto del tasto con la scritta "Menu" c'è l'icona con le tre linee (area da toccare 44×44), che diventa una X a menu aperto. Il nome "Menu" resta per i lettori di schermo.

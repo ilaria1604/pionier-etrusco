@@ -447,7 +447,7 @@ ${P.extra || ''}
 
 ${FOOT}
 
-<div class="actbar" role="navigation" aria-label="Azioni rapide" data-hide="none">
+<div class="actbar" role="navigation" aria-label="Azioni rapide">
   <a class="btn line" href="#prezzi">Prezzi</a>
   <a class="btn" href="${ask(P.pick)}">Richiedi disponibilità</a>
 </div>
@@ -584,7 +584,7 @@ ${NAV(H.key)}
 
 ${FOOT}
 
-<div class="actbar" role="navigation" aria-label="Azioni rapide" data-hide="none">
+<div class="actbar" role="navigation" aria-label="Azioni rapide">
   <a class="btn line" href="tel:+390766802807">Chiama</a>
   <a class="btn" href="index.html#form">Richiedi disponibilità</a>
 </div>

@@ -1666,3 +1666,8 @@ Telefono e tablet: aprendo una card mentre l'altra, sopra, si chiude, quella toc
 Modulo di richiesta: su iPhone, iPad e Safari per Mac la data scelta in Arrivo e Partenza stava contro il bordo alto della casella; ora è al centro come negli altri campi (spazio sopra e sotto 18 e 20px, prima 5 e 33). La regola vale solo per Safari: in Chrome per computer sposterebbe l'icona del calendario accanto alla data. Su Android e su computer la data era già al centro. L'invio del modulo non cambia.
 
 Calcolo del prezzo: negli stessi browser il menu "Sistemazione" era alto 30px (26 su Mac) invece di 54; ora ha la stessa altezza ovunque.
+
+### Rev 187
+Telefono: tolta la barra fissa in basso ("Chiama" o "Prezzi", più "Richiedi disponibilità") da tutte le pagine, in italiano e inglese, anche con il telefono di lato. "Richiedi disponibilità" resta dentro le pagine: apertura della home, scheda della mappa, risultato del calcolo, chiusura delle pagine delle sistemazioni; mai due volte nella stessa schermata. La barra in alto non lo riprende (solo Privacy e Regolamento, che non hanno un tasto loro, lo tengono lì). Il piè di pagina perde lo spazio vuoto che serviva alla barra.
+
+Computer e tablet invariati: nelle pagine delle sistemazioni la barra c'è ancora e compare dopo il primo scorrimento.

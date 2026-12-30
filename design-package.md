@@ -1637,3 +1637,6 @@ Telefono: toccare più volte di seguito + e − nel listino (o qualsiasi altro t
 
 ### Rev 179
 Telefono e tablet: al posto del tasto con la scritta "Menu" c'è l'icona con le tre linee (area da toccare 44×44), che diventa una X a menu aperto. Il nome "Menu" resta per i lettori di schermo.
+
+### Rev 180
+Telefono: "Richiedi disponibilità" compare una sola volta per schermata. Tolto dalla barra in alto (resta nelle pagine senza barra in basso: Privacy e Regolamento); la barra in basso si nasconde quando la pagina mostra già il suo tasto (chiusura, scheda della mappa, risultato del listino). Nelle pagine interne la barra in basso c'è da subito. Computer invariato.

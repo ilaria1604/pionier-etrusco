@@ -704,17 +704,28 @@ const actbar = $('.actbar');
 if (actbar) {
   const hideOn = $$(actbar.dataset.hide || '.page-hero, .cta-band, .foot');
   const seen = new Set();
+  // rev 180: on phones "Richiedi disponibilità" is on screen once at most. The header has none there (site.css),
+  // and the bar steps aside while the page shows its own, a little before it slides under the bar.
+  const phone = matchMedia('(max-width:720px),(max-height:500px) and (pointer:coarse)');
+  const askInPage = () => phone.matches && $$('main a[href*="#form"]').some(a => {
+    if (!a.getClientRects().length) return false;
+    const r = a.getBoundingClientRect();
+    return r.bottom > 56 && r.top < innerHeight + 60;
+  });
+  const setBar = () => actbar.classList.toggle('show', (hideOn.length ? seen.size === 0 : scrollY > 8 || phone.matches) && !askInPage());
+  let barTick = false;
+  const barSoon = () => { if (!barTick) { barTick = true; requestAnimationFrame(() => { barTick = false; setBar(); }); } };
+  ['scroll', 'resize'].forEach(ev => addEventListener(ev, barSoon, { passive: true }));
+  // the price calculator and the map card add or remove their own button without any scrolling
+  $$('.calc-wrap, .cmap-sec').forEach(el => new MutationObserver(barSoon).observe(el, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'data-step', 'class'] }));
   const io = new IntersectionObserver(es => {
     es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target));
-    actbar.classList.toggle('show', seen.size === 0);
+    setBar();
   }, { threshold: 0 });
   hideOn.forEach(el => io.observe(el));
   // the detail pages: hidden at the very top, it comes in with the first scroll and then stays all the way down (rev 128, rev 129)
-  if (!hideOn.length) {
-    const onScroll = () => actbar.classList.toggle('show', scrollY > 8);
-    addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-  }
+  // on phones it is there from the start, because the header has no button (rev 180)
+  if (!hideOn.length) setBar();
 }
 
 /* ---------- reels: silent vertical clips, loaded near the viewport, playing only while visible ---------- */

@@ -1656,3 +1656,8 @@ Pagina Piazzole: nella card "Area camper stop" la foto dei camper in fila è sos
 
 ### Rev 184
 Regolamento, art. 4: la cassa di pomeriggio è aperta dalle 16:00 alle 20:00 (prima 20:30), per scelta della titolare; mattina invariata, 8:30-13:00. Cambiato in italiano e inglese: pagine del sito, PDF e Word in `materiali/regolamento/`. Il listino `assets/tariffe-2027.pdf` riporta ancora 20:30 in quattro punti, uno per pagina: da correggere se la titolare conferma.
+
+### Rev 185
+Home, "Scegli il tuo modo di fare camping": prima la card Strutture, poi Piazzole, in italiano e inglese. Su computer Strutture sta a sinistra (resta la più larga) e apre le tre scelte verso destra, Piazzole sta a destra e apre verso sinistra; su telefono e tablet Strutture è sopra. L'ordine nel menu non cambia.
+
+Telefono e tablet: aprendo una card mentre l'altra, sopra, si chiude, quella toccata resta ferma sotto il dito (prima saltava in alto e la foto finiva sotto la barra). Poi la pagina scorre finché le scelte aperte si vedono tra la barra in alto e quella in basso; se sono più alte dello schermo, si parte dall'inizio.

@@ -1682,3 +1682,10 @@ Quattro modifiche approvate dal campeggio.
 2. **Menu.** Strutture viene prima di Piazzole, come nelle card della home: barra in alto e menu con le tre linee, tutte le pagine, italiano e inglese. Il piè di pagina è rimasto com'era.
 3. **"Richiedi disponibilità" nel menu del telefono** (`.menu-ask`). Sta in fondo e resta sempre in vista; se lo schermo è basso scorrono le voci. Il menu aperto riempie lo schermo, così sotto non si vede un secondo tasto. Sotto i 740px di altezza le voci sono più vicine (48px invece di 58) e si vedono tutte e dieci. Privacy e Regolamento hanno già il tasto nella barra in alto e nel menu non lo ripetono. Tablet e computer: niente di cambiato.
 4. **Listino PDF.** L'intestazione delle quattro pagine riporta campingpionieretrusco.com al posto di www.campingpionieretrusco.it. Il file Excel di partenza potrebbe avere ancora il vecchio indirizzo e le 20:30: controllare tutti e due se arriva un PDF nuovo.
+
+### Rev 190
+Telefono, prima visita: finché non si rispondeva ai cookie, il riquadro in basso copriva il tasto "Richiedi disponibilità" del menu aperto (rev 189) e le ultime voci. Ora, mentre il menu è aperto, il riquadro si fa da parte (`body:has(.menu.open) .cookie-box`) e torna appena il menu si chiude; la scelta non viene saltata. Computer e tablet: niente di cambiato.
+
+Il riquadro compare solo sul dominio vero. Per provarlo in locale: Chrome con `--host-resolver-rules=MAP campingpionieretrusco.com 127.0.0.1` e l'indirizzo http://campingpionieretrusco.com:PORTA/.
+
+Pubblicazioni sul sito vero del 30 dicembre 2026: rev 187 e rev 189 (main@393605c). La rev 190 è solo nell'anteprima.

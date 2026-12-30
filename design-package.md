@@ -1646,3 +1646,10 @@ Telefono: i due "Richiedi disponibilità" non stanno insieme nemmeno per un atti
 
 ### Rev 182
 Foto aperte: sotto non c'è più la descrizione, resta solo il contatore "1 di N" (la descrizione rimane nel testo alternativo, per i lettori di schermo). I video di "Il camping, dal vivo." e quelli nelle gallerie delle pagine interne si aprono in grande al clic, nella stessa finestra delle foto: su telefono a tutto schermo, muti e in ciclo come nelle schede, con frecce, dito e tastiera per passare da uno all'altro; un tocco sul video aperto lo mette in pausa. Mentre un video è aperto le schede dietro si fermano. Corretto anche lo scorrimento col dito tra le foto aperte, che sui telefoni non cambiava foto (`touch-action`), e "Chiudi" resta sempre sullo schermo, anche con il telefono in orizzontale.
+
+### Rev 183
+iPhone: le card si aprono al primo tocco. Dopo averla fatta scorrere, una fila di card continuava a muoversi da sola per 1,3-2,5 secondi e un tocco in quel tempo la fermava soltanto: serviva il secondo. Ora la fila si ferma sulla sua card in circa 0,3 s (`settle` in `site.js`, solo per il motore di iPhone e iPad) e il tocco apre subito; se la fila viene presa a metà, si ferma sulla card toccata. Vale per video, servizi, strutture, piazzole, escursioni e foto storiche. Le frecce laterali si fermano esatte sulla card anche nella fila dei video.
+
+Mappa a schermo intero: un dito che trema fino a 14px conta come tocco (prima 6), e un'icona mostra il suo nome con lo stesso tocco che ingrandisce.
+
+Pagina Piazzole: nella card "Area camper stop" la foto dei camper in fila è sostituita da `camper-stop-pineta.jpg` (il vecchio file resta nel progetto, non più usato). Le due card hanno la stessa altezza, con le righe del prezzo allineate, su telefono e computer. Glamping: tolta la frase "Il camping in tenda, ma comodo.", anche in inglese.

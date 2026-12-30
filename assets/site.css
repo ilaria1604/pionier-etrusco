@@ -743,6 +743,8 @@ p{margin:0 0 14px}
 /* fields filled in by the browser keep the same colours */
 .f input:-webkit-autofill{-webkit-box-shadow:0 0 0 60px #FFFCF7 inset;-webkit-text-fill-color:var(--text-primary);caret-color:var(--text-primary)}
 .f input:-webkit-autofill:focus{-webkit-box-shadow:0 0 0 60px #FFFCF7 inset,0 0 0 3px rgba(0,128,126,.22)}
+/* rev 178: "Richiedi disponibilità" lands on the form itself; "Contatti" on the section */
+#form{scroll-margin-top:calc(var(--nav-h) + 16px)}
 .form .btn{margin-top:22px;width:100%}
 .form .note{font-size:14px;color:var(--text-secondary);margin:14px 0 0}
 /* required fields: what is missing is written right under the field, in red */

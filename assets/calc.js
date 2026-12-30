@@ -199,7 +199,7 @@ boxes.forEach(box => {
   const request = () => ({ sist: T().pick, arrivo: iso(from), partenza: iso(to), adulti: adults, bambini: kids, ...(withCot() ? { lettino: 1 } : {}) });
   const askLink = () => {
     const p = new URLSearchParams(request());
-    return (onHome ? '?' : 'index.html?') + p.toString() + '#richiesta';
+    return (onHome ? '?' : 'index.html?') + p.toString() + '#form';
   };
 
   const result = () => {
@@ -263,7 +263,7 @@ boxes.forEach(box => {
     if (onHome) $('.calc-ask').addEventListener('click', e => {
       e.preventDefault();
       window.prefillRequest && window.prefillRequest(request());
-      const target = document.getElementById('richiesta');
+      const target = document.getElementById('form');
       if (target) target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     });
   }

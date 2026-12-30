@@ -515,12 +515,29 @@ if (duo) {
     const go = e.target.closest('[data-href]');
     if (go) { location.href = go.dataset.href; return; }
     const side = duo.classList.contains(t.dataset.side + '-open') ? null : t.dataset.side;
+    const y = t.getBoundingClientRect().top, swap = tiles.some(x => x !== t && x.getAttribute('aria-expanded') === 'true');
     setOpen(side);
-    // one block under the other: bring the opened choices into view
-    if (side && getComputedStyle(duo).flexDirection === 'column') {
-      const p = panels.find(x => x.dataset.side === side);
-      setTimeout(() => { const r = p.getBoundingClientRect(); if (r.bottom > innerHeight) p.scrollIntoView({ block: 'end', behavior: reduced ? 'auto' : 'smooth' }); }, 450);
-    }
+    if (!side || getComputedStyle(duo).flexDirection !== 'column') return;
+    // one block under the other: bring the opened choices into view, between the header and the bottom bar;
+    // if they are taller than that, from their top
+    const p = panels.find(x => x.dataset.side === side), t0 = performance.now();
+    const show = () => {
+      const r = p.getBoundingClientRect(), bar = $('.actbar.show'), floor = bar && bar.offsetHeight ? bar.getBoundingClientRect().top : innerHeight;
+      const dy = Math.min(r.bottom + 12 - floor, r.top - nav.offsetHeight - 12);
+      if (dy > 0) scrollBy({ top: dy, behavior: reduced ? 'auto' : 'smooth' });
+    };
+    // rev 185: while the other block closes above, the tapped one stays under the finger instead of jumping up
+    let on = true;
+    ['touchstart', 'wheel'].forEach(ev => addEventListener(ev, () => { on = false; }, { once: true, passive: true }));
+    const hold = now => {
+      if (!on) return;
+      const d = t.getBoundingClientRect().top - y;
+      if (Math.abs(d) >= 1) scrollBy({ top: d, behavior: 'instant' });
+      if (now - t0 < 640) requestAnimationFrame(hold);
+    };
+    if (swap) requestAnimationFrame(hold);
+    // twice: when most of the opening is done, and at its end, when the height is the final one
+    [swap ? 650 : 450, 950].forEach(ms => setTimeout(() => { if (on) show(); }, ms));
   }));
   setOpen(null);
   // "Strutture" in the menu lands on the rentals tile with its choices open

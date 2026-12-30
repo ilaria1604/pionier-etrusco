@@ -334,10 +334,10 @@ p{margin:0 0 14px}
 .note-inc p{margin:0;font-size:16px}
 @media (max-width:1060px){.units{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* ---------- sistemazioni in two blocks (rev 100): the pitches open their detail to the right, the accommodations open their three choices to the left ---------- */
+/* ---------- sistemazioni in two blocks (rev 100; rev 185: Strutture first, Piazzole second): the accommodations open their three choices to the right, the pitches open their detail to the left ---------- */
 .duo{--tile-min:92px;display:flex;height:clamp(480px,40vw,560px);container-type:inline-size}
 .duo-tile{position:relative;flex:1 1 0;min-width:0;container-type:inline-size;margin:0;padding:0;border:0;border-radius:20px;overflow:hidden;cursor:pointer;background:var(--night);color:var(--on-night);text-align:left;font:inherit;transition:flex-grow .8s var(--ease-out),flex-shrink .8s var(--ease-out),flex-basis .8s var(--ease-out)}
-.duo-tile[data-side=s]{margin-left:16px}
+.duo-tile[data-side=p]{margin-left:16px}
 .duo-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease-out)}
 .duo-tile:hover img{transform:scale(1.04)}
 /* rev 137: the same dark, even backdrop as the Strutture tile (rev 136) on both tiles */
@@ -355,7 +355,7 @@ p{margin:0 0 14px}
 .duo-tile:hover .st-btn svg{stroke:var(--on-btn)}
 .duo-tile[aria-expanded=true] .st-btn{transform:rotate(45deg)}
 .duo-panel{flex:0 0 0;min-width:0;overflow:hidden;display:flex;opacity:0;visibility:hidden;transition:flex-grow .8s var(--ease-out),margin .8s var(--ease-out),opacity .3s var(--ease-out),visibility 0s .8s}
-.duo-panel[data-side=s]{justify-content:flex-end}
+.duo-panel[data-side=p]{justify-content:flex-end}
 /* the content has its final width from the start, so it is uncovered as the panel opens instead of squeezing */
 .sp-in{flex:none;width:calc(74cqw - var(--tile-min) - 32px);height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:14px}
 .duo.p-open .duo-tile[data-side=p],.duo.s-open .duo-tile[data-side=s]{flex:0 0 26%}
@@ -470,8 +470,8 @@ p{margin:0 0 14px}
   .duo.s-open .duo-panel[data-side=s] .sp-in{padding-block:14px}
   .duo{flex-direction:column;height:auto;container-type:normal}
   .duo-tile,.duo.p-open .duo-tile[data-side],.duo.s-open .duo-tile[data-side]{flex:none;height:260px;margin:0}
-  .duo-tile[data-side=s],.duo.p-open .duo-tile[data-side=s],.duo.s-open .duo-tile[data-side=s]{order:3;margin:16px 0 0}
-  .duo-panel[data-side=s]{order:4}
+  .duo-tile[data-side=p],.duo.p-open .duo-tile[data-side=p],.duo.s-open .duo-tile[data-side=p]{order:3;margin:16px 0 0}
+  .duo-panel[data-side=p]{order:4}
   .duo-panel{display:grid;grid-template-rows:0fr;flex:none;overflow:visible;transition:grid-template-rows .7s var(--ease-out),margin .7s var(--ease-out),opacity .3s var(--ease-out),visibility 0s .7s}
   .duo.p-open .duo-panel[data-side=p],.duo.s-open .duo-panel[data-side=s]{grid-template-rows:1fr;margin:16px 0 0;transition:grid-template-rows .7s var(--ease-out),margin .7s var(--ease-out),opacity .5s var(--ease-out) .15s,visibility 0s}
   .sp-in{width:auto;height:auto;min-height:0;overflow:hidden;grid-template-rows:none}

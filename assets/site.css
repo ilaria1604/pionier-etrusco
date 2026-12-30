@@ -127,7 +127,7 @@ p{margin:0 0 14px}
 .menu-btn[aria-expanded="true"] .burger{background:transparent}
 .menu-btn[aria-expanded="true"] .burger::before{background:currentColor;transform:rotate(45deg)}
 .menu-btn[aria-expanded="true"] .burger::after{background:currentColor;transform:rotate(-45deg)}
-.menu{display:none}
+.menu,.menu-ask{display:none}
 /* nine menu items since rev 131: a little less room between them on the narrowest computers */
 @media (max-width:1320px){.links{gap:16px}}
 @media (max-width:1180px){
@@ -149,7 +149,15 @@ p{margin:0 0 14px}
 @media (max-width:720px),(max-height:500px) and (pointer:coarse){
   body:has(main a[href*="#form"]) .nav .btn-sm{display:none}
   body:has(main a[href*="#form"]) .nav .menu-btn{margin-left:4px}
+  /* rev 189: the open menu has the button too. It fills the screen, so no other one shows below it,
+     and the button stays at its foot, in view on every phone, while the entries scroll */
+  .menu{bottom:0;max-height:none;overscroll-behavior:contain}
+  body:has(main a[href*="#form"]) .menu{display:flex;flex-direction:column;padding-bottom:0}
+  body:has(main a[href*="#form"]) .menu-ask{display:block;position:sticky;bottom:0;margin-top:auto;padding:14px 0 calc(18px + env(safe-area-inset-bottom));background:var(--canvas)}
+  .menu-ask .btn{display:flex;padding:13px 24px;border:0;font-family:var(--f-body);font-weight:600;font-size:17px}
 }
+/* low screens: the entries sit a little closer, so all ten stay in view above the button */
+@media (max-width:720px) and (max-height:740px),(max-height:500px) and (pointer:coarse){.menu li a{padding:6px 0}}
 /* rev 158: while the opening's third step shows its own "Richiedi disponibilità", the nav's one fades out (it keeps its place); back once the nav turns solid */
 .nav .btn-sm{transition:background-color .35s var(--ease-out),transform .35s var(--ease-out),box-shadow .35s var(--ease-out),opacity .4s var(--ease-out),visibility 0s}
 .hero-end .nav:not(.solid) .btn-sm{opacity:0;visibility:hidden;pointer-events:none;transition:background-color .35s var(--ease-out),transform .35s var(--ease-out),box-shadow .35s var(--ease-out),opacity .4s var(--ease-out),visibility 0s .4s}
@@ -750,14 +758,19 @@ p{margin:0 0 14px}
 .f select:invalid{color:var(--text-secondary)}
 .f select option{color:var(--text-primary)}
 /* dates written from the left like the other fields, grey while empty */
-.f input[type=date]{text-align:left}
+.f input[type=date]{--cal:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300807E' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='15' rx='2'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3C/svg%3E");text-align:left}
 .f input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
 .f input[type=date]:invalid::-webkit-datetime-edit{color:var(--text-secondary)}
 /* rev 186: Safari (iPhone, iPad, Mac) writes the date against the top edge of the box unless the field is flex;
    only for Safari, because in Chrome flex pulls the calendar icon next to the date */
 @supports (font:-apple-system-body){.f input[type=date]{display:flex;align-items:center}}
-/* iPhone and iPad show nothing in an empty date field: a calendar icon says what goes in it */
-@supports (-webkit-touch-callout:none){.f input[type=date]{padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300807E' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='15' rx='2'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:20px 20px}}
+/* phones show nothing in an empty date field: a calendar icon says what goes in it. iPhone and iPad, then Android (rev 189).
+   Touch computers with Chrome have an icon of their own: it is made invisible and laid over ours, where it still opens the calendar */
+@supports (-webkit-touch-callout:none){.f input[type=date]{padding-right:44px;background-image:var(--cal);background-repeat:no-repeat;background-position:right 14px center;background-size:20px 20px}}
+@media (hover:none) and (pointer:coarse){@supports selector(::-webkit-calendar-picker-indicator){
+  .f input[type=date]{position:relative;padding-right:44px;background-image:var(--cal);background-repeat:no-repeat;background-position:right 14px center;background-size:20px 20px}
+  .f input[type=date]::-webkit-calendar-picker-indicator{position:absolute;top:0;right:0;width:44px;height:100%;margin:0;padding:0;opacity:0}
+}}
 /* fields filled in by the browser keep the same colours */
 .f input:-webkit-autofill{-webkit-box-shadow:0 0 0 60px #FFFCF7 inset;-webkit-text-fill-color:var(--text-primary);caret-color:var(--text-primary)}
 .f input:-webkit-autofill:focus{-webkit-box-shadow:0 0 0 60px #FFFCF7 inset,0 0 0 3px rgba(0,128,126,.22)}

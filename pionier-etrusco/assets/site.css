@@ -49,6 +49,8 @@ body{margin:0;overflow-x:hidden;overflow-x:clip;background:var(--canvas);color:v
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 button,input,select,textarea{font:inherit;color:inherit}
+/* rev 177: quick repeated taps on a control must not zoom the page on phones; pinch zoom still works */
+a,button,label,summary,input,select,textarea,[role="button"],.calc-card,.stepper{touch-action:manipulation}
 :focus-visible{outline:2px solid var(--accent-bright);outline-offset:3px;border-radius:4px}
 .sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .skip{position:fixed;left:12px;top:-60px;z-index:100;background:var(--btn);color:var(--on-btn);padding:10px 16px;border-radius:8px;text-decoration:none;transition:top .3s var(--ease-out)}

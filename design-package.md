@@ -1628,3 +1628,6 @@ Indirizzo principale senza www, per scelta della titolare: il sito vero si costr
 
 ### Rev 176
 Pagina Regolamento 2027 in italiano e inglese (`regolamento.html`, `en/regolamento.html`), con il link nel footer di tutte le pagine accanto a Privacy e cookie. I testi delle due lingue stanno affiancati in `tools/regolamento.mjs`; le versioni da stampare sono in `materiali/regolamento/` e vanno aggiornate insieme. Caparra e disdette (art. 5) confermate dalla titolare, uguali per strutture e piazzole. I vecchi indirizzi `/regolamento/` e `/en/regulations/` portano alla pagina nuova. Solo anteprima GitHub: il sito vero su Netlify esce in un unico rilascio, quando lo chiede la titolare.
+
+### Rev 177
+Telefono: toccare più volte di seguito + e − nel listino (o qualsiasi altro tasto) non ingrandisce più la schermata: `touch-action: manipulation` sui comandi e su tutta la scheda del listino. Lo zoom con due dita resta attivo.

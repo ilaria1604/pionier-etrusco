@@ -209,11 +209,11 @@
   function hideCard() { if (card && !card.hidden) { card.hidden = true; card.classList.remove('show'); } }
   const book = (e, cell) => {
     e.preventDefault(); e.stopPropagation();
-    const form = document.querySelector('#richiesta'), sist = document.querySelector('#f-sist'), msg = document.querySelector('#f-msg');
+    const form = document.querySelector('#form'), sist = document.querySelector('#f-sist'), msg = document.querySelector('#f-msg');
     if (!cell) return;
     const v = SIST[cell.dataset.type];
     // detail pages have no form: go to the one on the home page, already filled in (rev 153)
-    if (!form) { const q = new URLSearchParams(); if (v) q.set('sist', v); q.set('msg', cell.dataset.tip + '. '); location.href = 'index.html?' + q + '#richiesta'; return; }
+    if (!form) { const q = new URLSearchParams(); if (v) q.set('sist', v); q.set('msg', cell.dataset.tip + '. '); location.href = 'index.html?' + q + '#form'; return; }
     if (v && sist && [...sist.options].some(o => o.value === v)) { sist.value = v; sist.dispatchEvent(new Event('change')); }
     if (msg && !msg.value.trim()) msg.value = cell.dataset.tip + '. ';
     hideCard();
@@ -329,7 +329,9 @@
     removeEventListener('pointermove', onMove);
     removeEventListener('pointerup', onUp);
     removeEventListener('pointercancel', onUp);
-    if (multi || moved > 6 || e.type === 'pointercancel') { suppress = true; return; }
+    // rev 183: a quick finger may move up to 14px and it is still a tap
+    const still = e.pointerType !== 'mouse' && performance.now() - g.t < 350 ? 14 : 6;
+    if (multi || moved > still || e.type === 'pointercancel') { suppress = true; return; }
     // a quick tap: two in a row zoom in on that point
     const now = performance.now();
     if (lastTap && now - lastTap.t < 320 && Math.hypot(end[0] - lastTap.x, end[1] - lastTap.y) < 30) {
@@ -375,7 +377,9 @@
       zoomAt(px, py, Math.min(4, Math.max(1.6, 40 / side)), true, () => { if (curCell === cell) showCard(cell); });
     } else if (k < .8) {
       e.preventDefault(); e.stopPropagation();
-      zoomAt(px, py, 2.5);
+      selServ = mk.dataset.serv; selType = null; curCell = null;
+      paint();
+      zoomAt(px, py, 2.5, true, () => { if (selServ === mk.dataset.serv) showTip(mk); });
     }
   }, true);
   const zoomBtn = f => () => { hideGest(); const [w, h] = box(); zoomAt(w / 2, h / 2, f); };

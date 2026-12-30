@@ -515,12 +515,29 @@ if (duo) {
     const go = e.target.closest('[data-href]');
     if (go) { location.href = go.dataset.href; return; }
     const side = duo.classList.contains(t.dataset.side + '-open') ? null : t.dataset.side;
+    const y = t.getBoundingClientRect().top, swap = tiles.some(x => x !== t && x.getAttribute('aria-expanded') === 'true');
     setOpen(side);
-    // one block under the other: bring the opened choices into view
-    if (side && getComputedStyle(duo).flexDirection === 'column') {
-      const p = panels.find(x => x.dataset.side === side);
-      setTimeout(() => { const r = p.getBoundingClientRect(); if (r.bottom > innerHeight) p.scrollIntoView({ block: 'end', behavior: reduced ? 'auto' : 'smooth' }); }, 450);
-    }
+    if (!side || getComputedStyle(duo).flexDirection !== 'column') return;
+    // one block under the other: bring the opened choices into view, between the header and the bottom of the screen;
+    // if they are taller than that, from their top
+    const p = panels.find(x => x.dataset.side === side), t0 = performance.now();
+    const show = () => {
+      const r = p.getBoundingClientRect();
+      const dy = Math.min(r.bottom + 12 - innerHeight, r.top - nav.offsetHeight - 12);
+      if (dy > 0) scrollBy({ top: dy, behavior: reduced ? 'auto' : 'smooth' });
+    };
+    // rev 185: while the other block closes above, the tapped one stays under the finger instead of jumping up
+    let on = true;
+    ['touchstart', 'wheel'].forEach(ev => addEventListener(ev, () => { on = false; }, { once: true, passive: true }));
+    const hold = now => {
+      if (!on) return;
+      const d = t.getBoundingClientRect().top - y;
+      if (Math.abs(d) >= 1) scrollBy({ top: d, behavior: 'instant' });
+      if (now - t0 < 640) requestAnimationFrame(hold);
+    };
+    if (swap) requestAnimationFrame(hold);
+    // twice: when most of the opening is done, and at its end, when the height is the final one
+    [swap ? 650 : 450, 950].forEach(ms => setTimeout(() => { if (on) show(); }, ms));
   }));
   setOpen(null);
   // "Strutture" in the menu lands on the rentals tile with its choices open
@@ -537,19 +554,40 @@ $$('.q button').forEach(b => b.addEventListener('click', () => {
   b.closest('.q').classList.toggle('open', open);
 }));
 
-/* ---------- lightbox: galleries, type cards, story, services and beaches open their photos here ---------- */
+/* ---------- lightbox: galleries, type cards, story, services, beaches and videos open here ---------- */
 const lb = $('#lightbox');
+let openMedia = () => {};
 if (lb && lb.showModal) {
-  const big = $('img', lb), cap = $('.lb-cap', lb), count = $('.lb-count', lb);
-  let items = [], cur = 0;
+  const big = $('img', lb), count = $('.lb-count', lb), prev = $('.prev', lb), next = $('.next', lb);
+  // rev 182: the videos open here too, large, silent and looping like their cards; a tap pauses and resumes
+  const film = document.createElement('div');
+  film.className = 'lb-film'; film.hidden = true; film.tabIndex = 0; film.setAttribute('role', 'button');
+  film.innerHTML = '<video loop playsinline disablepictureinpicture></video><div class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></div>';
+  big.after(film);
+  const clip = $('video', film);
+  clip.muted = true;
+  const mark = () => film.classList.toggle('playing', !clip.paused);
+  const run = () => { const p = clip.play(); mark(); if (p) p.catch(mark); };
+  clip.addEventListener('play', mark); clip.addEventListener('pause', mark);
+  let items = [], cur = 0, swiped = false;
+  // the words about a photo are no longer written under it (rev 182): they stay as its alt text
   const show = i => {
     cur = (i + items.length) % items.length;
-    big.src = items[cur].src; big.alt = items[cur].alt || '';
-    if (cap) cap.textContent = items[cur].alt || '';
+    const it = items[cur], isFilm = !!it.poster;
+    lb.classList.toggle('is-film', isFilm); big.hidden = isFilm; film.hidden = !isFilm;
+    if (isFilm) { clip.poster = it.poster; clip.src = it.src; film.setAttribute('aria-label', it.alt + '. Tocca per mettere in pausa o riprendere'); run(); }
+    else { big.src = it.src; big.alt = it.alt || ''; }
+    lb.setAttribute('aria-label', isFilm ? 'Video ingrandito' : 'Foto ingrandita');
+    prev.setAttribute('aria-label', isFilm ? 'Video precedente' : 'Foto precedente');
+    next.setAttribute('aria-label', isFilm ? 'Video successivo' : 'Foto successiva');
     if (count) count.textContent = items.length > 1 ? `${cur + 1} di ${items.length}` : '';
     lb.classList.toggle('single', items.length < 2);
   };
-  const openPhotos = (list, i = 0) => { items = list; show(i); if (!lb.open) lb.showModal(); };
+  const pauseOrRun = () => { if (clip.paused) run(); else clip.pause(); };
+  film.addEventListener('click', () => { if (!swiped) pauseOrRun(); });
+  film.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pauseOrRun(); } });
+  lb.addEventListener('close', () => { if (!film.hidden) { clip.pause(); clip.removeAttribute('src'); clip.load(); } });
+  const openPhotos = openMedia = (list, i = 0) => { items = list; show(i); if (!lb.open) lb.showModal(); };
   // detail page galleries: each gallery browses its own photos
   $$('.gallery').forEach(g => {
     const btns = $$('button', g);
@@ -573,14 +611,14 @@ if (lb && lb.showModal) {
     openPhotos(JSON.parse(t.dataset.photos).map(([src, alt]) => ({ src, alt })), +(t.dataset.start || 0));
   });
   $('.close', lb).addEventListener('click', () => lb.close());
-  $('.prev', lb).addEventListener('click', () => show(cur - 1));
-  $('.next', lb).addEventListener('click', () => show(cur + 1));
+  prev.addEventListener('click', () => show(cur - 1));
+  next.addEventListener('click', () => show(cur + 1));
   lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
   lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
-  // swipe on touch screens
+  // swipe on touch screens (site.css leaves the sideways drag to this script)
   let sx = null;
-  lb.addEventListener('pointerdown', e => { sx = e.clientX; });
-  lb.addEventListener('pointerup', e => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 50 && items.length > 1) show(cur + (dx < 0 ? 1 : -1)); });
+  lb.addEventListener('pointerdown', e => { sx = e.clientX; swiped = false; });
+  lb.addEventListener('pointerup', e => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 50 && items.length > 1) { swiped = true; show(cur + (dx < 0 ? 1 : -1)); } });
 }
 
 /* ---------- in-page links: photos loading above the target can shift the page mid-scroll, so re-align once it settles ---------- */
@@ -634,6 +672,43 @@ $$('.more-btn').forEach(b => {
   });
 });
 
+/* ---------- iPhone: a row of cards settles as soon as the finger leaves it ---------- */
+// rev 183: left to itself a row slides on for one or two seconds, and a tap in that time only stops it, so every
+// card needed a second tap. Now the row reaches its card in about 0.3 s and the first tap opens it.
+// The other phones settle quickly on their own: only the iPhone and iPad engine needs this.
+const settle = track => {
+  if (!window.CSS || !CSS.supports('-webkit-touch-callout', 'none')) return;
+  let from = 0, path = [];
+  const cards = () => [...track.children].filter(c => c.offsetWidth);
+  const stops = () => {
+    const list = cards(), t = track.getBoundingClientRect(), x0 = list[0].getBoundingClientRect().left;
+    return list.map(c => {
+      const r = c.getBoundingClientRect(), mid = getComputedStyle(c).scrollSnapAlign.includes('center');
+      const x = mid ? r.left + r.width / 2 - t.left - t.width / 2 + track.scrollLeft : r.left - x0;
+      return Math.max(0, Math.min(track.scrollWidth - track.clientWidth, x));
+    });
+  };
+  const closest = (list, x) => list.reduce((b, s, i) => (Math.abs(s - x) < Math.abs(list[b] - x) ? i : b), 0);
+  track.addEventListener('touchstart', e => { if (e.touches.length === 1) { from = track.scrollLeft; path = []; } }, { passive: true });
+  track.addEventListener('scroll', () => { path.push([performance.now(), track.scrollLeft]); if (path.length > 20) path.shift(); }, { passive: true });
+  const leave = e => {
+    if (e.touches.length) return;
+    const x = track.scrollLeft, s = stops(), i = closest(s, from), go = n => track.scrollTo({ left: s[n], behavior: 'smooth' });
+    // a tap that caught the row between two cards: the card opens, and the row stops on that card
+    if (Math.abs(x - from) < 8) {
+      const near = closest(s, x), mine = cards().findIndex(c => c.contains(e.target));
+      if (Math.abs(s[near] - x) > 2) go(mine < 0 ? near : mine);
+      return;
+    }
+    const now = performance.now(), last = path.filter(p => now - p[0] < 90), a = last[0], b = last[last.length - 1];
+    const speed = last.length > 1 && b[0] > a[0] ? (b[1] - a[1]) / (b[0] - a[0]) : 0;   // px per ms
+    // the card it would have reached by itself, three cards away at most
+    const j = closest(s, x + speed * 500);
+    go(Math.max(i - 3, Math.min(i + 3, j)));
+  };
+  ['touchend', 'touchcancel'].forEach(ev => track.addEventListener(ev, leave, { passive: true }));
+};
+
 /* ---------- phones: side arrows on every row of cards that scrolls sideways ---------- */
 // The arrows sit on the middle of the photos; the left one hides at the start, the right one at the end.
 $$('.units, .spiagge ul, .album.archive, .choose:not(.single), .places, .reels, .bento').forEach(track => {
@@ -650,7 +725,8 @@ $$('.units, .spiagge ul, .album.archive, .choose:not(.single), .places, .reels, 
     wrap.append(b); return b;
   };
   const prev = mk('prev', 'Scheda precedente', 'M15 6l-6 6 6 6'), next = mk('next', 'Scheda successiva', 'M9 6l6 6-6 6');
-  const step = () => { const c = track.firstElementChild; return c ? c.getBoundingClientRect().width + 12 : track.clientWidth * .8; };
+  // one card and the space after it (the videos are 16px apart, the other rows 12)
+  const step = () => { const c = track.firstElementChild; return c ? c.getBoundingClientRect().width + (parseFloat(getComputedStyle(track).columnGap) || 0) : track.clientWidth * .8; };
   prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: reduced ? 'auto' : 'smooth' }));
   next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: reduced ? 'auto' : 'smooth' }));
   const place = () => {
@@ -677,6 +753,7 @@ $$('.units, .spiagge ul, .album.archive, .choose:not(.single), .places, .reels, 
   // the cards change height when the web fonts arrive: measure again then
   if ('ResizeObserver' in window) new ResizeObserver(() => { place(); update(); }).observe(track);
   place(); update();
+  settle(track);
 });
 
 /* ---------- keyboard for photo areas that act as buttons ---------- */
@@ -699,34 +776,30 @@ $$('.tc-media').forEach(m => {
   upd();
 });
 
-/* ---------- action bar on the detail pages: shows once the header CTAs are out of view ---------- */
+/* ---------- floating bar on the accommodation pages, computers and tablets only (rev 187):
+   hidden at the very top, it comes in with the first scroll and then stays all the way down (rev 128, rev 129) ---------- */
 const actbar = $('.actbar');
 if (actbar) {
-  const hideOn = $$(actbar.dataset.hide || '.page-hero, .cta-band, .foot');
-  const seen = new Set();
-  const io = new IntersectionObserver(es => {
-    es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target));
-    actbar.classList.toggle('show', seen.size === 0);
-  }, { threshold: 0 });
-  hideOn.forEach(el => io.observe(el));
-  // the detail pages: hidden at the very top, it comes in with the first scroll and then stays all the way down (rev 128, rev 129)
-  if (!hideOn.length) {
-    const onScroll = () => actbar.classList.toggle('show', scrollY > 8);
-    addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-  }
+  const setBar = () => actbar.classList.toggle('show', scrollY > 8);
+  addEventListener('scroll', setBar, { passive: true });
+  setBar();
 }
 
-/* ---------- reels: silent vertical clips, loaded near the viewport, playing only while visible ---------- */
+/* ---------- reels: silent vertical clips, loaded near the viewport, playing only while visible; a tap opens them large ---------- */
 const reels = $$('.reel video');
 if (reels.length) {
   const load = v => { if (!v.poster && v.dataset.poster) v.poster = v.dataset.poster; if (!v.src && v.dataset.src) { v.src = v.dataset.src; v.load(); } };
   const nearIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { load(e.target); nearIO.unobserve(e.target); } }), { rootMargin: '400px 400px' });
-  const playIO = new IntersectionObserver(es => es.forEach(e => {
-    const v = e.target;
-    if (e.isIntersecting && e.intersectionRatio >= .55 && !reduced && !v.closest('.reel').classList.contains('paused-by-user')) { load(v); v.play().catch(() => {}); }
+  // the cards on screen play, unless one is open large, the tab is hidden or the visitor asked for less motion
+  const inView = new Set();
+  const sync = () => reels.forEach(v => {
+    if (inView.has(v) && !reduced && !document.hidden && !(lb && lb.open)) { load(v); v.play().catch(() => {}); }
     else v.pause();
-  }), { threshold: [0, .55, 1] });
+  });
+  const playIO = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting && e.intersectionRatio >= .55) inView.add(e.target); else inView.delete(e.target); });
+    sync();
+  }, { threshold: [0, .55, 1] });
   reels.forEach(v => {
     v.muted = true;
     nearIO.observe(v); playIO.observe(v);
@@ -734,15 +807,16 @@ if (reels.length) {
     let lastW = -1;
     v.addEventListener('timeupdate', () => { if (!v.duration) return; const w = Math.round(v.currentTime / v.duration * 1000) / 1000; if (w !== lastW) { lastW = w; bar.style.transform = 'scaleX(' + w + ')'; } });
     card.addEventListener('click', () => {
-      load(v);
-      if (v.paused) { card.classList.remove('paused-by-user'); v.play().catch(() => {}); }
-      else { card.classList.add('paused-by-user'); v.pause(); }
+      const row = reels.filter(x => x.closest('.reels,.gallery') === v.closest('.reels,.gallery'));
+      openMedia(row.map(x => ({ src: x.dataset.src, poster: x.dataset.poster, alt: x.closest('.reel').getAttribute('aria-label').split('. ')[0] })), row.indexOf(v));
+      sync();
     });
     card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.click(); } });
     v.addEventListener('play', () => card.classList.add('playing'));
     v.addEventListener('pause', () => card.classList.remove('playing'));
   });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) reels.forEach(v => v.pause()); });
+  document.addEventListener('visibilitychange', sync);
+  if (lb) lb.addEventListener('close', sync);
   $$('.reels-nav').forEach(nav => {
     const track = document.getElementById(nav.dataset.track);
     const step = () => { const r = $('.reel', track); return r ? r.getBoundingClientRect().width + 16 : 280; };

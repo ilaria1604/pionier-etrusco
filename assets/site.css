@@ -49,6 +49,8 @@ body{margin:0;overflow-x:hidden;overflow-x:clip;background:var(--canvas);color:v
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 button,input,select,textarea{font:inherit;color:inherit}
+/* rev 177: quick repeated taps on a control must not zoom the page on phones; pinch zoom still works */
+a,button,label,summary,input,select,textarea,[role="button"],.calc-card,.stepper{touch-action:manipulation}
 :focus-visible{outline:2px solid var(--accent-bright);outline-offset:3px;border-radius:4px}
 .sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .skip{position:fixed;left:12px;top:-60px;z-index:100;background:var(--btn);color:var(--on-btn);padding:10px 16px;border-radius:8px;text-decoration:none;transition:top .3s var(--ease-out)}
@@ -115,24 +117,39 @@ p{margin:0 0 14px}
 .submenu a{display:block;padding:10px 12px;border-radius:9px;font-size:15px;opacity:1}
 .submenu a:hover{background:var(--panel)}
 .submenu small{display:block;font-family:var(--f-body);font-size:13px;color:var(--label);margin-top:2px}
-.menu-btn{display:none;margin-left:auto;background:none;border:1px solid currentColor;border-radius:999px;padding:6px 16px;cursor:pointer;min-height:40px}
+/* rev 179: three lines instead of the word "Menu"; they turn into an X while the menu is open */
+.menu-btn{display:none;margin-left:auto;background:none;border:0;padding:0;width:44px;height:44px;justify-content:center;cursor:pointer}
+.burger,.burger::before,.burger::after{display:block;width:26px;height:2px;border-radius:2px;background:currentColor;transition:transform .3s var(--ease-out),background-color .2s var(--ease-out)}
+.burger{position:relative}
+.burger::before,.burger::after{content:"";position:absolute;left:0;top:0}
+.burger::before{transform:translateY(-8px)}
+.burger::after{transform:translateY(8px)}
+.menu-btn[aria-expanded="true"] .burger{background:transparent}
+.menu-btn[aria-expanded="true"] .burger::before{background:currentColor;transform:rotate(45deg)}
+.menu-btn[aria-expanded="true"] .burger::after{background:currentColor;transform:rotate(-45deg)}
 .menu{display:none}
 /* nine menu items since rev 131: a little less room between them on the narrowest computers */
 @media (max-width:1320px){.links{gap:16px}}
 @media (max-width:1180px){
   .links,.nav>nav{display:none}
   .nav .btn-sm{margin-left:auto}
-  .menu-btn{display:inline-flex;align-items:center;margin-left:0}
+  .menu-btn{display:inline-flex;align-items:center;margin-left:0;margin-right:-9px}
   .menu{display:block;position:fixed;inset:var(--nav-h) 0 auto 0;z-index:49;max-height:calc(100vh - var(--nav-h));overflow:auto;background:var(--canvas);color:var(--text-primary);padding:8px var(--gut) 24px;box-shadow:0 20px 40px -20px rgba(0,0,0,.35);transform:translateY(-12px);opacity:0;visibility:hidden;transition:opacity .35s var(--ease-out),transform .35s var(--ease-out),visibility 0s linear .35s}
   .menu.open{opacity:1;transform:none;visibility:visible;transition:opacity .35s var(--ease-out),transform .35s var(--ease-out),visibility 0s}
   .menu ul{list-style:none;margin:0;padding:0}
   .menu a{display:block;padding:11px 0;font-family:var(--f-display);font-weight:700;font-size:22px;text-decoration:none;border-bottom:1px solid rgba(51,39,31,.12)}
   .menu .nested a{font-family:var(--f-body);font-size:17px;padding:9px 0 9px 18px;border-bottom:1px dashed rgba(51,39,31,.14)}
 }
-@media (max-width:520px){.nav .btn-sm{padding:8px 12px;font-size:14px}.brand .name{font-size:16px}.nav{gap:8px}.menu-btn{padding:6px 13px}}
+@media (max-width:520px){.nav .btn-sm{padding:8px 12px;font-size:14px}.brand .name{font-size:16px}.nav{gap:8px}}
 /* "Richiedi disponibilità" is long: on phones the header keeps the logo mark and drops the name, so the button stays on one line (rev 130) */
 @media (max-width:460px){.brand .name{display:none}}
 .nav .btn-sm{white-space:nowrap}
+/* phones show "Richiedi disponibilità" once at a time (rev 180) and have no floating bar (rev 187): the pages show their own button,
+   so the header does not; Privacy and Regolamento have none in the page and keep it in the header */
+@media (max-width:720px),(max-height:500px) and (pointer:coarse){
+  body:has(main a[href*="#form"]) .nav .btn-sm{display:none}
+  body:has(main a[href*="#form"]) .nav .menu-btn{margin-left:4px}
+}
 /* rev 158: while the opening's third step shows its own "Richiedi disponibilità", the nav's one fades out (it keeps its place); back once the nav turns solid */
 .nav .btn-sm{transition:background-color .35s var(--ease-out),transform .35s var(--ease-out),box-shadow .35s var(--ease-out),opacity .4s var(--ease-out),visibility 0s}
 .hero-end .nav:not(.solid) .btn-sm{opacity:0;visibility:hidden;pointer-events:none;transition:background-color .35s var(--ease-out),transform .35s var(--ease-out),box-shadow .35s var(--ease-out),opacity .4s var(--ease-out),visibility 0s .4s}
@@ -316,10 +333,10 @@ p{margin:0 0 14px}
 .note-inc p{margin:0;font-size:16px}
 @media (max-width:1060px){.units{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* ---------- sistemazioni in two blocks (rev 100): the pitches open their detail to the right, the accommodations open their three choices to the left ---------- */
+/* ---------- sistemazioni in two blocks (rev 100; rev 185: Strutture first, Piazzole second): the accommodations open their three choices to the right, the pitches open their detail to the left ---------- */
 .duo{--tile-min:92px;display:flex;height:clamp(480px,40vw,560px);container-type:inline-size}
 .duo-tile{position:relative;flex:1 1 0;min-width:0;container-type:inline-size;margin:0;padding:0;border:0;border-radius:20px;overflow:hidden;cursor:pointer;background:var(--night);color:var(--on-night);text-align:left;font:inherit;transition:flex-grow .8s var(--ease-out),flex-shrink .8s var(--ease-out),flex-basis .8s var(--ease-out)}
-.duo-tile[data-side=s]{margin-left:16px}
+.duo-tile[data-side=p]{margin-left:16px}
 .duo-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease-out)}
 .duo-tile:hover img{transform:scale(1.04)}
 /* rev 137: the same dark, even backdrop as the Strutture tile (rev 136) on both tiles */
@@ -337,7 +354,7 @@ p{margin:0 0 14px}
 .duo-tile:hover .st-btn svg{stroke:var(--on-btn)}
 .duo-tile[aria-expanded=true] .st-btn{transform:rotate(45deg)}
 .duo-panel{flex:0 0 0;min-width:0;overflow:hidden;display:flex;opacity:0;visibility:hidden;transition:flex-grow .8s var(--ease-out),margin .8s var(--ease-out),opacity .3s var(--ease-out),visibility 0s .8s}
-.duo-panel[data-side=s]{justify-content:flex-end}
+.duo-panel[data-side=p]{justify-content:flex-end}
 /* the content has its final width from the start, so it is uncovered as the panel opens instead of squeezing */
 .sp-in{flex:none;width:calc(74cqw - var(--tile-min) - 32px);height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:14px}
 .duo.p-open .duo-tile[data-side=p],.duo.s-open .duo-tile[data-side=s]{flex:0 0 26%}
@@ -452,8 +469,8 @@ p{margin:0 0 14px}
   .duo.s-open .duo-panel[data-side=s] .sp-in{padding-block:14px}
   .duo{flex-direction:column;height:auto;container-type:normal}
   .duo-tile,.duo.p-open .duo-tile[data-side],.duo.s-open .duo-tile[data-side]{flex:none;height:260px;margin:0}
-  .duo-tile[data-side=s],.duo.p-open .duo-tile[data-side=s],.duo.s-open .duo-tile[data-side=s]{order:3;margin:16px 0 0}
-  .duo-panel[data-side=s]{order:4}
+  .duo-tile[data-side=p],.duo.p-open .duo-tile[data-side=p],.duo.s-open .duo-tile[data-side=p]{order:3;margin:16px 0 0}
+  .duo-panel[data-side=p]{order:4}
   .duo-panel{display:grid;grid-template-rows:0fr;flex:none;overflow:visible;transition:grid-template-rows .7s var(--ease-out),margin .7s var(--ease-out),opacity .3s var(--ease-out),visibility 0s .7s}
   .duo.p-open .duo-panel[data-side=p],.duo.s-open .duo-panel[data-side=s]{grid-template-rows:1fr;margin:16px 0 0;transition:grid-template-rows .7s var(--ease-out),margin .7s var(--ease-out),opacity .5s var(--ease-out) .15s,visibility 0s}
   .sp-in{width:auto;height:auto;min-height:0;overflow:hidden;grid-template-rows:none}
@@ -736,11 +753,16 @@ p{margin:0 0 14px}
 .f input[type=date]{text-align:left}
 .f input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
 .f input[type=date]:invalid::-webkit-datetime-edit{color:var(--text-secondary)}
+/* rev 186: Safari (iPhone, iPad, Mac) writes the date against the top edge of the box unless the field is flex;
+   only for Safari, because in Chrome flex pulls the calendar icon next to the date */
+@supports (font:-apple-system-body){.f input[type=date]{display:flex;align-items:center}}
 /* iPhone and iPad show nothing in an empty date field: a calendar icon says what goes in it */
 @supports (-webkit-touch-callout:none){.f input[type=date]{padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300807E' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='15' rx='2'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:20px 20px}}
 /* fields filled in by the browser keep the same colours */
 .f input:-webkit-autofill{-webkit-box-shadow:0 0 0 60px #FFFCF7 inset;-webkit-text-fill-color:var(--text-primary);caret-color:var(--text-primary)}
 .f input:-webkit-autofill:focus{-webkit-box-shadow:0 0 0 60px #FFFCF7 inset,0 0 0 3px rgba(0,128,126,.22)}
+/* rev 178: "Richiedi disponibilità" lands on the form itself; "Contatti" on the section */
+#form{scroll-margin-top:calc(var(--nav-h) + 16px)}
 .form .btn{margin-top:22px;width:100%}
 .form .note{font-size:14px;color:var(--text-secondary);margin:14px 0 0}
 /* required fields: what is missing is written right under the field, in red */
@@ -874,9 +896,9 @@ p{margin:0 0 14px}
 .reel .cap{position:absolute;left:0;right:0;bottom:0;padding:60px 14px 14px;background:linear-gradient(transparent,rgba(0,0,0,.7));color:var(--on-night)}
 .reel .cap b{display:block;font-family:var(--f-display);font-weight:700;font-size:21px;line-height:1.15}
 .reel .cap small{display:block;font-size:13px;color:var(--on-night);margin-top:2px}
-.reel .play{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(0,0,0,.35);backdrop-filter:blur(4px);display:grid;place-items:center;opacity:1;transition:opacity .35s var(--ease-out);pointer-events:none}
-.reel .play svg{width:22px;height:22px;fill:var(--on-night);margin-left:3px}
-.reel.playing .play{opacity:0}
+.reel .play,.lb-film .play{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(0,0,0,.35);backdrop-filter:blur(4px);display:grid;place-items:center;opacity:1;transition:opacity .35s var(--ease-out);pointer-events:none}
+.reel .play svg,.lb-film .play svg{width:22px;height:22px;fill:var(--on-night);margin-left:3px}
+.reel.playing .play,.lb-film.playing .play{opacity:0}
 @media (max-width:720px){.reel{width:62vw}}
 .reels.two{padding-inline:0;scroll-padding-inline:0}
 .reels.two .reel{width:clamp(200px,24vw,260px)}
@@ -955,11 +977,28 @@ p{margin:0 0 14px}
 .b-body .item-acts{margin-top:auto;padding-top:12px}
 .spiagge li.beach b{margin-bottom:0}
 
-/* lightbox caption and counter */
-.lightbox img{max-height:80vh}
-.lightbox .lb-foot{display:flex;justify-content:space-between;align-items:baseline;gap:18px;margin:12px 4px 0;color:var(--on-night);font-size:15.5px;line-height:1.4}
-.lightbox .lb-count{flex:none;font-family:var(--f-body);font-size:14px;color:var(--label)}
-.lightbox.single .nav-b{display:none}
+/* lightbox: only the counter is written under an open photo (rev 182). "Chiudi" always stays on screen, also with tall photos on phones */
+.lightbox{touch-action:pinch-zoom}
+.lightbox img{max-height:80vh;max-height:min(80vh,calc(100dvh - 160px));margin-inline:auto}
+.lightbox .lb-foot{margin:12px 4px 0;text-align:center;line-height:1.4}
+.lightbox .lb-count{font-family:var(--f-body);font-size:14px;color:var(--label)}
+.lightbox.single .nav-b,.lightbox.single .lb-foot,.lightbox img[hidden],.lb-film[hidden]{display:none}
+/* an open video: as tall as the window allows; on phones it takes the whole screen, with the buttons over it (rev 182) */
+.lb-film{position:relative;aspect-ratio:9/16;height:min(100vh - 160px,167vw,960px);height:min(100dvh - 160px,167vw,960px);margin-inline:auto;border-radius:12px;overflow:hidden;background:#0c120f;cursor:pointer}
+.lb-film video{display:block;width:100%;height:100%;object-fit:cover}
+@media (max-width:720px),(max-height:500px) and (pointer:coarse){
+  .lightbox.is-film{inset:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:#0c120f}
+  .is-film .lb-film{width:100%;height:100%;aspect-ratio:auto;border-radius:0}
+  .is-film .lb-film video{object-fit:contain}
+  .is-film .close{top:calc(12px + env(safe-area-inset-top));right:12px;z-index:1}
+  .is-film .lb-foot{position:absolute;top:calc(12px + env(safe-area-inset-top));left:12px;margin:0;padding:0 14px;border-radius:999px;background:rgba(8,12,10,.6);line-height:44px;pointer-events:none}
+  .is-film .lb-count{color:var(--on-night)}
+}
+/* phone held sideways: "Chiudi" goes to the corner of the screen, so the photo can use the whole height */
+@media (max-height:500px) and (pointer:coarse){
+  .lightbox img{max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px)}
+  .lightbox .close{position:fixed;top:12px;right:12px}
+}
 .lightbox .nav-b{width:52px;height:52px}
 
 /* price calculator: one card, three equal columns, every step visible from the start */
@@ -979,7 +1018,7 @@ p{margin:0 0 14px}
 .fld+.fld{margin-top:18px}
 .fld2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:16px}
 .fld2 .fld+.fld{margin-top:4px}
-.calc select,.calc input[type=date]{width:100%;min-height:54px;padding:0 12px;border-radius:12px;border:1.5px solid rgba(106,87,75,.35);background:#fff;font:500 16.5px var(--f-body);color:var(--text-primary)}
+.calc select,.calc input[type=date]{width:100%;height:54px;min-height:54px;padding:0 12px;border-radius:12px;border:1.5px solid rgba(106,87,75,.35);background:#fff;font:500 16.5px var(--f-body);color:var(--text-primary)}
 .calc select:disabled{background:#F3EEE7;color:var(--text-secondary);border-style:dashed}
 .calc select:focus,.calc input[type=date]:focus{outline:2px solid var(--accent-bright);outline-offset:1px;border-color:var(--accent)}
 .stepper{display:inline-flex;align-items:center;gap:6px}
@@ -1107,14 +1146,14 @@ p{margin:0 0 14px}
 @media (max-width:900px){.tcard{grid-template-columns:1fr}.tc-body{padding:4px 6px 10px}}
 @media (max-width:520px){.tc-acts .btn{flex:1 1 100%}.tc-nav{width:44px;height:44px}}
 
+/* floating bar of the accommodation pages, on computers and tablets only (rev 187) */
 .actbar{position:fixed;left:50%;bottom:16px;z-index:40;display:flex;gap:8px;padding:8px;border-radius:999px;background:rgba(23,33,29,.94);backdrop-filter:blur(10px);box-shadow:0 14px 40px -14px rgba(0,0,0,.6);transform:translate(-50%,calc(100% + 30px));transition:transform .5s var(--ease-out)}
 .actbar.show{transform:translate(-50%,0)}
-body:has(.actbar[data-hide="none"]) .foot{padding-bottom:110px}
 .actbar .btn{box-shadow:none;white-space:nowrap}
 .actbar .btn.line{color:var(--on-night);border-color:rgba(243,238,231,.55)}
 .actbar .btn.line:hover{background:rgba(243,238,231,.12)}
 body.detail-page .foot{padding-bottom:110px}
-@media (max-width:560px){.actbar{left:10px;right:10px;bottom:10px;transform:translateY(calc(100% + 30px))}.actbar.show{transform:none}.actbar .btn{flex:1;padding:12px 14px}.actbar .btn.line{flex:0 0 auto}}
+@media (max-width:720px),(max-height:500px) and (pointer:coarse){.actbar{display:none}body.detail-page .foot{padding-bottom:36px}}
 @media (max-width:720px){.page-hero{min-height:0;padding-top:calc(var(--nav-h) + 150px);padding-bottom:40px}}
 
 /* ================= detail pages, structure A (rev 44): photos, which one, inside, price, good to know ================= */
@@ -1146,7 +1185,10 @@ body.detail-page .foot{padding-bottom:110px}
 /* glamping and home: one accommodation, one wide card (photo left, details right) */
 .choose.single{grid-template-columns:1fr}
 /* rev 153: two cards (the Piazzole page) share the row */
-.choose.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* rev 183: same length, and the price lines at the same height (in English the price takes two lines on phones) */
+.choose.two{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.choose.two .ch-price{min-height:57px;align-content:center}
+@media (max-width:720px){:lang(en) .choose.two .ch-price{min-height:83px}}
 @media (max-width:980px){.choose.two{grid-template-columns:1fr}}
 .choose.single .ch-card{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
 .choose.single .ch-ph{aspect-ratio:auto;height:100%;min-height:400px}
@@ -1191,7 +1233,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 }
 
 /* ================= phones (rev 59): same page, laid out the mobile way ================= */
-.quick,.more-btn,.calc-stepnav,.home-bar,.calc-prog,.swipe-btn{display:none}
+.quick,.more-btn,.calc-stepnav,.calc-prog,.swipe-btn{display:none}
 @media (min-width:721px){details[data-open-wide]>summary{display:none}details[data-open-wide] .listino-in{padding-top:0}}
 @media (max-width:720px){
   /* shortcut chips: stick under the header, follow the section being read */
@@ -1206,11 +1248,6 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
   .static-copy{bottom:max(36px,5vh)!important}
   /* detail pages: only the four accommodation tabs */
   .unit-switch .back{display:none}
-
-  /* bottom bar on the home page: call or book, always under the thumb */
-  .home-bar{display:flex}
-  .actbar .btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-  body:has(.home-bar) .foot{padding-bottom:110px}
 
   /* things of the same kind slide sideways: you see one card and a bit of the next */
   .units,.spiagge ul,.album.archive,.choose:not(.single),.places{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);margin-inline:calc(-1*var(--gut));padding:4px var(--gut) 14px;scrollbar-width:none;max-width:none}
@@ -1338,6 +1375,10 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 .legal-page h3{font-size:18px;font-weight:600;margin:26px 0 8px}
 .legal-page ul{margin:0 0 16px;padding-left:20px}
 .legal-page li{margin-bottom:6px}
+/* the regulations (rev 176): 29 short articles, so smaller headings */
+.legal-page .art h2:not(.h2){font-size:21px;margin:30px 0 8px}
+.legal-page .art p{margin:0 0 12px}
+.legal-page ol{margin:0 0 16px;padding-left:24px;list-style:lower-alpha}
 
 /* ---------- language link ---------- */
 .lang-link{font-family:var(--f-body);font-weight:500;font-size:14px;letter-spacing:.08em;color:inherit;text-decoration:none;padding:8px 4px;margin-left:auto}

@@ -1631,3 +1631,6 @@ Pagina Regolamento 2027 in italiano e inglese (`regolamento.html`, `en/regolamen
 
 ### Rev 177
 Telefono: toccare più volte di seguito + e − nel listino (o qualsiasi altro tasto) non ingrandisce più la schermata: `touch-action: manipulation` sui comandi e su tutta la scheda del listino. Lo zoom con due dita resta attivo.
+
+### Rev 178
+"Richiedi disponibilità" (barra, card, mappa, calcolo del listino, pagine interne) porta direttamente al modulo (`#form`), non più ai recapiti sopra. "Contatti" resta su `#richiesta`, con telefono, email e indirizzo.

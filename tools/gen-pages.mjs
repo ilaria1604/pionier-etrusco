@@ -204,7 +204,7 @@ const NAV = cur => `<header class="nav" id="nav">
     </ul>
   </nav>
   <a class="lang-link" href="en/${cur}.html" hreflang="en" lang="en" aria-label="English version">EN</a>
-  <a class="btn btn-sm" href="index.html#richiesta">Richiedi disponibilità</a>
+  <a class="btn btn-sm" href="index.html#form">Richiedi disponibilità</a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
 </header>
 <div class="menu" id="menu">
@@ -261,7 +261,7 @@ const reelTile = r => `
       </figure>`;
 
 for (const P of PAGES) {
-  const ask = (pick) => `index.html?sist=${encodeURIComponent(pick)}#richiesta`;
+  const ask = (pick) => `index.html?sist=${encodeURIComponent(pick)}#form`;
   const single = P.types && P.types.length === 1 ? P.types[0] : null;
   // "del Bungalow…", but "della mobile home…" (rev 135)
   const ofUnit = h => /^Mobile home /.test(h) ? 'della m' + h.slice(1) : /^Piazzola/.test(h) ? 'della p' + h.slice(1) : /^Area /.test(h) ? "dell'a" + h.slice(1) : 'del ' + h;
@@ -567,7 +567,7 @@ ${NAV(H.key)}
 <section class="cta-band" aria-labelledby="cta-t">
   <div class="wrap">
     <h2 class="h2" id="cta-t">Trovi tutto <em>pronto</em>, manchi solo tu.</h2>
-    <div class="actions"><a class="btn" href="index.html#richiesta">Richiedi disponibilità</a><a class="btn line" href="tel:+390766802807">Chiama lo 0766 802807</a></div>
+    <div class="actions"><a class="btn" href="index.html#form">Richiedi disponibilità</a><a class="btn line" href="tel:+390766802807">Chiama lo 0766 802807</a></div>
   </div>
 </section>
 
@@ -586,7 +586,7 @@ ${FOOT}
 
 <div class="actbar" role="navigation" aria-label="Azioni rapide" data-hide="none">
   <a class="btn line" href="tel:+390766802807">Chiama</a>
-  <a class="btn" href="index.html#richiesta">Richiedi disponibilità</a>
+  <a class="btn" href="index.html#form">Richiedi disponibilità</a>
 </div>
 
 <script src="assets/consent.js"></script>

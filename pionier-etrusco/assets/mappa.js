@@ -209,11 +209,11 @@
   function hideCard() { if (card && !card.hidden) { card.hidden = true; card.classList.remove('show'); } }
   const book = (e, cell) => {
     e.preventDefault(); e.stopPropagation();
-    const form = document.querySelector('#richiesta'), sist = document.querySelector('#f-sist'), msg = document.querySelector('#f-msg');
+    const form = document.querySelector('#form'), sist = document.querySelector('#f-sist'), msg = document.querySelector('#f-msg');
     if (!cell) return;
     const v = SIST[cell.dataset.type];
     // detail pages have no form: go to the one on the home page, already filled in (rev 153)
-    if (!form) { const q = new URLSearchParams(); if (v) q.set('sist', v); q.set('msg', cell.dataset.tip + '. '); location.href = 'index.html?' + q + '#richiesta'; return; }
+    if (!form) { const q = new URLSearchParams(); if (v) q.set('sist', v); q.set('msg', cell.dataset.tip + '. '); location.href = 'index.html?' + q + '#form'; return; }
     if (v && sist && [...sist.options].some(o => o.value === v)) { sist.value = v; sist.dispatchEvent(new Event('change')); }
     if (msg && !msg.value.trim()) msg.value = cell.dataset.tip + '. ';
     hideCard();

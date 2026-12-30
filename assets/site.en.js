@@ -518,12 +518,12 @@ if (duo) {
     const y = t.getBoundingClientRect().top, swap = tiles.some(x => x !== t && x.getAttribute('aria-expanded') === 'true');
     setOpen(side);
     if (!side || getComputedStyle(duo).flexDirection !== 'column') return;
-    // one block under the other: bring the opened choices into view, between the header and the bottom bar;
+    // one block under the other: bring the opened choices into view, between the header and the bottom of the screen;
     // if they are taller than that, from their top
     const p = panels.find(x => x.dataset.side === side), t0 = performance.now();
     const show = () => {
-      const r = p.getBoundingClientRect(), bar = $('.actbar.show'), floor = bar && bar.offsetHeight ? bar.getBoundingClientRect().top : innerHeight;
-      const dy = Math.min(r.bottom + 12 - floor, r.top - nav.offsetHeight - 12);
+      const r = p.getBoundingClientRect();
+      const dy = Math.min(r.bottom + 12 - innerHeight, r.top - nav.offsetHeight - 12);
       if (dy > 0) scrollBy({ top: dy, behavior: reduced ? 'auto' : 'smooth' });
     };
     // rev 185: while the other block closes above, the tapped one stays under the finger instead of jumping up
@@ -776,39 +776,13 @@ $$('.tc-media').forEach(m => {
   upd();
 });
 
-/* ---------- action bar on the detail pages: shows once the header CTAs are out of view ---------- */
+/* ---------- floating bar on the accommodation pages, computers and tablets only (rev 187):
+   hidden at the very top, it comes in with the first scroll and then stays all the way down (rev 128, rev 129) ---------- */
 const actbar = $('.actbar');
 if (actbar) {
-  const hideOn = $$(actbar.dataset.hide || '.page-hero, .cta-band, .foot');
-  const seen = new Set();
-  // rev 180: on phones "Richiedi disponibilità" is on screen once at most. The header has none there (site.css),
-  // and the bar steps aside while the page shows its own. It leaves 200px early, so a fast swipe never shows both (rev 181).
-  const phone = matchMedia('(max-width:720px),(max-height:500px) and (pointer:coarse)');
-  const askInPage = () => phone.matches && $$('main a[href*="#form"]').some(a => {
-    if (!a.getClientRects().length) return false;
-    const r = a.getBoundingClientRect();
-    return r.bottom > -140 && r.top < innerHeight + 200;
-  });
-  const setBar = () => actbar.classList.toggle('show', (hideOn.length ? seen.size === 0 : scrollY > 8 || phone.matches) && !askInPage());
-  let barTick = false;
-  const barSoon = () => { if (!barTick) { barTick = true; requestAnimationFrame(() => { barTick = false; setBar(); }); } };
-  ['scroll', 'resize'].forEach(ev => addEventListener(ev, barSoon, { passive: true }));
-  // the page can also move without any scrolling: a panel that opens or closes, a photo that loads
-  if ('ResizeObserver' in window) new ResizeObserver(barSoon).observe(document.body);
-  // the price calculator and the map card add their own button all at once: the bar leaves in that same instant, with no slide
-  const swap = () => {
-    if (!askInPage() || !actbar.classList.contains('show')) { barSoon(); return; }
-    actbar.style.transition = 'none'; setBar(); actbar.getBoundingClientRect(); actbar.style.transition = '';
-  };
-  $$('.calc-wrap, .cmap-sec').forEach(el => new MutationObserver(swap).observe(el, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'data-step', 'class'] }));
-  const io = new IntersectionObserver(es => {
-    es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target));
-    setBar();
-  }, { threshold: 0 });
-  hideOn.forEach(el => io.observe(el));
-  // the detail pages: hidden at the very top, it comes in with the first scroll and then stays all the way down (rev 128, rev 129)
-  // on phones it is there from the start, because the header has no button (rev 180)
-  if (!hideOn.length) setBar();
+  const setBar = () => actbar.classList.toggle('show', scrollY > 8);
+  addEventListener('scroll', setBar, { passive: true });
+  setBar();
 }
 
 /* ---------- reels: silent vertical clips, loaded near the viewport, playing only while visible; a tap opens them large ---------- */

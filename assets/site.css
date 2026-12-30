@@ -144,12 +144,11 @@ p{margin:0 0 14px}
 /* "Richiedi disponibilità" is long: on phones the header keeps the logo mark and drops the name, so the button stays on one line (rev 130) */
 @media (max-width:460px){.brand .name{display:none}}
 .nav .btn-sm{white-space:nowrap}
-/* rev 180: phones show "Richiedi disponibilità" once at a time: the page or the bottom bar has it, so the header does not (pages with no bar keep it) */
+/* phones show "Richiedi disponibilità" once at a time (rev 180) and have no floating bar (rev 187): the pages show their own button,
+   so the header does not; Privacy and Regolamento have none in the page and keep it in the header */
 @media (max-width:720px),(max-height:500px) and (pointer:coarse){
-  body:has(.actbar) .nav .btn-sm{display:none}
-  body:has(.actbar) .nav .menu-btn{margin-left:4px}
-  /* the bar leaves quickly and comes back at its usual pace (rev 181) */
-  .actbar:not(.show){transition-duration:.12s}
+  body:has(main a[href*="#form"]) .nav .btn-sm{display:none}
+  body:has(main a[href*="#form"]) .nav .menu-btn{margin-left:4px}
 }
 /* rev 158: while the opening's third step shows its own "Richiedi disponibilità", the nav's one fades out (it keeps its place); back once the nav turns solid */
 .nav .btn-sm{transition:background-color .35s var(--ease-out),transform .35s var(--ease-out),box-shadow .35s var(--ease-out),opacity .4s var(--ease-out),visibility 0s}
@@ -1147,14 +1146,14 @@ p{margin:0 0 14px}
 @media (max-width:900px){.tcard{grid-template-columns:1fr}.tc-body{padding:4px 6px 10px}}
 @media (max-width:520px){.tc-acts .btn{flex:1 1 100%}.tc-nav{width:44px;height:44px}}
 
+/* floating bar of the accommodation pages, on computers and tablets only (rev 187) */
 .actbar{position:fixed;left:50%;bottom:16px;z-index:40;display:flex;gap:8px;padding:8px;border-radius:999px;background:rgba(23,33,29,.94);backdrop-filter:blur(10px);box-shadow:0 14px 40px -14px rgba(0,0,0,.6);transform:translate(-50%,calc(100% + 30px));transition:transform .5s var(--ease-out)}
 .actbar.show{transform:translate(-50%,0)}
-body:has(.actbar[data-hide="none"]) .foot{padding-bottom:110px}
 .actbar .btn{box-shadow:none;white-space:nowrap}
 .actbar .btn.line{color:var(--on-night);border-color:rgba(243,238,231,.55)}
 .actbar .btn.line:hover{background:rgba(243,238,231,.12)}
 body.detail-page .foot{padding-bottom:110px}
-@media (max-width:560px){.actbar{left:10px;right:10px;bottom:10px;transform:translateY(calc(100% + 30px))}.actbar.show{transform:none}.actbar .btn{flex:1;padding:12px 14px}.actbar .btn.line{flex:0 0 auto}}
+@media (max-width:720px),(max-height:500px) and (pointer:coarse){.actbar{display:none}body.detail-page .foot{padding-bottom:36px}}
 @media (max-width:720px){.page-hero{min-height:0;padding-top:calc(var(--nav-h) + 150px);padding-bottom:40px}}
 
 /* ================= detail pages, structure A (rev 44): photos, which one, inside, price, good to know ================= */
@@ -1234,7 +1233,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 }
 
 /* ================= phones (rev 59): same page, laid out the mobile way ================= */
-.quick,.more-btn,.calc-stepnav,.home-bar,.calc-prog,.swipe-btn{display:none}
+.quick,.more-btn,.calc-stepnav,.calc-prog,.swipe-btn{display:none}
 @media (min-width:721px){details[data-open-wide]>summary{display:none}details[data-open-wide] .listino-in{padding-top:0}}
 @media (max-width:720px){
   /* shortcut chips: stick under the header, follow the section being read */
@@ -1249,11 +1248,6 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
   .static-copy{bottom:max(36px,5vh)!important}
   /* detail pages: only the four accommodation tabs */
   .unit-switch .back{display:none}
-
-  /* bottom bar on the home page: call or book, always under the thumb */
-  .home-bar{display:flex}
-  .actbar .btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-  body:has(.home-bar) .foot{padding-bottom:110px}
 
   /* things of the same kind slide sideways: you see one card and a bit of the next */
   .units,.spiagge ul,.album.archive,.choose:not(.single),.places{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);margin-inline:calc(-1*var(--gut));padding:4px var(--gut) 14px;scrollbar-width:none;max-width:none}

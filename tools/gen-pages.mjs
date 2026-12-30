@@ -1,5 +1,6 @@
 // Generates the four accommodation detail pages from one template.
 import { writeFileSync, readFileSync } from 'fs';
+import { INTRO, ARTICLES, clean } from './regolamento.mjs';
 const OUT = process.argv[2];
 
 const ICONS = {
@@ -235,7 +236,7 @@ const FOOT = `<footer class="foot">
     <div><h4>Info</h4><ul><li><a href="index.html#tariffe">Tariffe 2027</a></li><li><a href="assets/tariffe-2027.pdf" download>Listino 2027 in PDF</a></li><li><a href="index.html#servizi">Servizi</a></li><li><a href="index.html#richiesta">Contatti</a></li></ul></div>
     <div class="fine">
       <span class="firma"><span>© Camping Pionier Etrusco · P. IVA 01513620565 · REA 90814 · Capitale sociale € 25.822,84</span><span class="by">Powered by ladylana &amp; seralfa</span></span>
-      <span class="legal"><a href="privacy.html">Privacy e cookie</a><button class="cookie-link" type="button" data-cookie-prefs hidden>Preferenze cookie</button></span>
+      <span class="legal"><a href="regolamento.html">Regolamento</a><a href="privacy.html">Privacy e cookie</a><button class="cookie-link" type="button" data-cookie-prefs hidden>Preferenze cookie</button></span>
     </div>
   </div>
 </footer>`;
@@ -687,3 +688,56 @@ ${FOOT}
 </html>
 `);
 console.log('wrote privacy.html');
+
+// the campsite regulations (words in tools/regolamento.mjs)
+const RULES_TITLE = 'Regolamento 2027 · Camping Pionier Etrusco';
+const RULES_DESC = 'Il regolamento 2027 del Camping Pionier Etrusco: prenotazioni, caparra e disdette, orari, auto, ospiti e silenzio.';
+const article = (rows, i) => {
+  let h = `    <section class="art" id="art-${i + 1}">\n      <h2>Art. ${i + 1}</h2>\n`, open = '';
+  for (const [it] of rows) {
+    const kind = !it.startsWith('- ') ? '' : /^- [a-k]\) /.test(it) ? 'ol' : 'ul';
+    if (kind !== open) { if (open) h += `      </${open}>\n`; if (kind) h += `      <${kind}>\n`; open = kind; }
+    h += kind ? `        <li>${clean(it)}</li>\n` : `      <p>${it}</p>\n`;
+  }
+  return h + (open ? `      </${open}>\n` : '') + '    </section>';
+};
+writeFileSync(`${OUT}/regolamento.html`, `<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${RULES_TITLE}</title>
+<meta name="description" content="${RULES_DESC}">
+<meta name="theme-color" content="#17211D">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<link rel="canonical" href="https://example.com/regolamento.html">
+<link rel="alternate" hreflang="it" href="https://example.com/regolamento.html">
+<link rel="alternate" hreflang="en" href="https://example.com/en/regolamento.html">
+<link rel="alternate" hreflang="x-default" href="https://example.com/regolamento.html">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="detail-page">
+<a class="skip" href="#main">Vai al contenuto</a>
+<div class="env" aria-hidden="true"></div>
+
+${NAV('regolamento')}
+
+<main id="main" tabindex="-1" class="legal-page">
+  <div class="wrap">
+    <p class="label">Stagione 2027</p>
+    <h1 class="h2">Regolamento</h1>
+    <p>${INTRO[0]}</p>
+
+${ARTICLES.map(article).join('\n')}
+  </div>
+</main>
+
+${FOOT}
+
+<script src="assets/consent.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
+`);
+console.log('wrote regolamento.html');

@@ -8,7 +8,7 @@ import { TEXT, MARKUP, KEEP, CODE } from './en-testi.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const SRC = path.join(ROOT, 'pionier-etrusco');
-const PAGES = ['index', 'piazzole', 'strutture', 'bungalow', 'glamping', 'home', 'privacy'];
+const PAGES = ['index', 'piazzole', 'strutture', 'bungalow', 'glamping', 'home', 'privacy', 'regolamento'];
 const SCRIPTS = ['site', 'calc', 'consent'];
 
 const MONTHS = { gennaio: 'January', febbraio: 'February', marzo: 'March', aprile: 'April', maggio: 'May', giugno: 'June', luglio: 'July', agosto: 'August', settembre: 'September', ottobre: 'October', novembre: 'November', dicembre: 'December' };

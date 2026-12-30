@@ -1625,3 +1625,6 @@ Controllo del sito su Netlify (campingpionieretrusco.netlify.app) prima di compr
 
 ### Rev 175
 Indirizzo principale senza www, per scelta della titolare: il sito vero si costruisce su https://campingpionieretrusco.com (canonical, og:url, hreflang, sitemap, robots). Netlify manda www al dominio senza www. Il redirect da WordPress va verso https://campingpionieretrusco.com/$1.
+
+### Rev 176
+Pagina Regolamento 2027 in italiano e inglese (`regolamento.html`, `en/regolamento.html`), con il link nel footer di tutte le pagine accanto a Privacy e cookie. I testi delle due lingue stanno affiancati in `tools/regolamento.mjs`; le versioni da stampare sono in `materiali/regolamento/` e vanno aggiornate insieme. Caparra e disdette (art. 5) confermate dalla titolare, uguali per strutture e piazzole. I vecchi indirizzi `/regolamento/` e `/en/regulations/` portano alla pagina nuova. Solo anteprima GitHub: il sito vero su Netlify esce in un unico rilascio, quando lo chiede la titolare.

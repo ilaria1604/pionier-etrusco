@@ -1655,4 +1655,4 @@ Mappa a schermo intero: un dito che trema fino a 14px conta come tocco (prima 6)
 Pagina Piazzole: nella card "Area camper stop" la foto dei camper in fila è sostituita da `camper-stop-pineta.jpg` (il vecchio file resta nel progetto, non più usato). Le due card hanno la stessa altezza, con le righe del prezzo allineate, su telefono e computer. Glamping: tolta la frase "Il camping in tenda, ma comodo.", anche in inglese.
 
 ### Rev 184
-Regolamento, art. 4: la cassa di pomeriggio è aperta dalle 16:00 alle 20:00 (prima 20:30), per scelta della titolare; mattina invariata, 8:30-13:00. Cambiato in italiano e inglese: pagine del sito, PDF e Word in `materiali/regolamento/`. Il listino `assets/tariffe-2027.pdf` riporta ancora 20:30 in due punti: da correggere se la titolare conferma.
+Regolamento, art. 4: la cassa di pomeriggio è aperta dalle 16:00 alle 20:00 (prima 20:30), per scelta della titolare; mattina invariata, 8:30-13:00. Cambiato in italiano e inglese: pagine del sito, PDF e Word in `materiali/regolamento/`. Il listino `assets/tariffe-2027.pdf` riporta ancora 20:30 in quattro punti, uno per pagina: da correggere se la titolare conferma.

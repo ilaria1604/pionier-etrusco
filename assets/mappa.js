@@ -329,7 +329,9 @@
     removeEventListener('pointermove', onMove);
     removeEventListener('pointerup', onUp);
     removeEventListener('pointercancel', onUp);
-    if (multi || moved > 6 || e.type === 'pointercancel') { suppress = true; return; }
+    // rev 183: a quick finger may move up to 14px and it is still a tap
+    const still = e.pointerType !== 'mouse' && performance.now() - g.t < 350 ? 14 : 6;
+    if (multi || moved > still || e.type === 'pointercancel') { suppress = true; return; }
     // a quick tap: two in a row zoom in on that point
     const now = performance.now();
     if (lastTap && now - lastTap.t < 320 && Math.hypot(end[0] - lastTap.x, end[1] - lastTap.y) < 30) {
@@ -375,7 +377,9 @@
       zoomAt(px, py, Math.min(4, Math.max(1.6, 40 / side)), true, () => { if (curCell === cell) showCard(cell); });
     } else if (k < .8) {
       e.preventDefault(); e.stopPropagation();
-      zoomAt(px, py, 2.5);
+      selServ = mk.dataset.serv; selType = null; curCell = null;
+      paint();
+      zoomAt(px, py, 2.5, true, () => { if (selServ === mk.dataset.serv) showTip(mk); });
     }
   }, true);
   const zoomBtn = f => () => { hideGest(); const [w, h] = box(); zoomAt(w / 2, h / 2, f); };

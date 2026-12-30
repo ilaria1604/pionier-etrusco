@@ -655,6 +655,43 @@ $$('.more-btn').forEach(b => {
   });
 });
 
+/* ---------- iPhone: a row of cards settles as soon as the finger leaves it ---------- */
+// rev 183: left to itself a row slides on for one or two seconds, and a tap in that time only stops it, so every
+// card needed a second tap. Now the row reaches its card in about 0.3 s and the first tap opens it.
+// The other phones settle quickly on their own: only the iPhone and iPad engine needs this.
+const settle = track => {
+  if (!window.CSS || !CSS.supports('-webkit-touch-callout', 'none')) return;
+  let from = 0, path = [];
+  const cards = () => [...track.children].filter(c => c.offsetWidth);
+  const stops = () => {
+    const list = cards(), t = track.getBoundingClientRect(), x0 = list[0].getBoundingClientRect().left;
+    return list.map(c => {
+      const r = c.getBoundingClientRect(), mid = getComputedStyle(c).scrollSnapAlign.includes('center');
+      const x = mid ? r.left + r.width / 2 - t.left - t.width / 2 + track.scrollLeft : r.left - x0;
+      return Math.max(0, Math.min(track.scrollWidth - track.clientWidth, x));
+    });
+  };
+  const closest = (list, x) => list.reduce((b, s, i) => (Math.abs(s - x) < Math.abs(list[b] - x) ? i : b), 0);
+  track.addEventListener('touchstart', e => { if (e.touches.length === 1) { from = track.scrollLeft; path = []; } }, { passive: true });
+  track.addEventListener('scroll', () => { path.push([performance.now(), track.scrollLeft]); if (path.length > 20) path.shift(); }, { passive: true });
+  const leave = e => {
+    if (e.touches.length) return;
+    const x = track.scrollLeft, s = stops(), i = closest(s, from), go = n => track.scrollTo({ left: s[n], behavior: 'smooth' });
+    // a tap that caught the row between two cards: the card opens, and the row stops on that card
+    if (Math.abs(x - from) < 8) {
+      const near = closest(s, x), mine = cards().findIndex(c => c.contains(e.target));
+      if (Math.abs(s[near] - x) > 2) go(mine < 0 ? near : mine);
+      return;
+    }
+    const now = performance.now(), last = path.filter(p => now - p[0] < 90), a = last[0], b = last[last.length - 1];
+    const speed = last.length > 1 && b[0] > a[0] ? (b[1] - a[1]) / (b[0] - a[0]) : 0;   // px per ms
+    // the card it would have reached by itself, three cards away at most
+    const j = closest(s, x + speed * 500);
+    go(Math.max(i - 3, Math.min(i + 3, j)));
+  };
+  ['touchend', 'touchcancel'].forEach(ev => track.addEventListener(ev, leave, { passive: true }));
+};
+
 /* ---------- phones: side arrows on every row of cards that scrolls sideways ---------- */
 // The arrows sit on the middle of the photos; the left one hides at the start, the right one at the end.
 $$('.units, .spiagge ul, .album.archive, .choose:not(.single), .places, .reels, .bento').forEach(track => {
@@ -671,7 +708,8 @@ $$('.units, .spiagge ul, .album.archive, .choose:not(.single), .places, .reels, 
     wrap.append(b); return b;
   };
   const prev = mk('prev', 'Scheda precedente', 'M15 6l-6 6 6 6'), next = mk('next', 'Scheda successiva', 'M9 6l6 6-6 6');
-  const step = () => { const c = track.firstElementChild; return c ? c.getBoundingClientRect().width + 12 : track.clientWidth * .8; };
+  // one card and the space after it (the videos are 16px apart, the other rows 12)
+  const step = () => { const c = track.firstElementChild; return c ? c.getBoundingClientRect().width + (parseFloat(getComputedStyle(track).columnGap) || 0) : track.clientWidth * .8; };
   prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: reduced ? 'auto' : 'smooth' }));
   next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: reduced ? 'auto' : 'smooth' }));
   const place = () => {
@@ -698,6 +736,7 @@ $$('.units, .spiagge ul, .album.archive, .choose:not(.single), .places, .reels, 
   // the cards change height when the web fonts arrive: measure again then
   if ('ResizeObserver' in window) new ResizeObserver(() => { place(); update(); }).observe(track);
   place(); update();
+  settle(track);
 });
 
 /* ---------- keyboard for photo areas that act as buttons ---------- */

@@ -1689,3 +1689,13 @@ Telefono, prima visita: finché non si rispondeva ai cookie, il riquadro in bass
 Il riquadro compare solo sul dominio vero. Per provarlo in locale: Chrome con `--host-resolver-rules=MAP campingpionieretrusco.com 127.0.0.1` e l'indirizzo http://campingpionieretrusco.com:PORTA/.
 
 Pubblicazioni sul sito vero del 30 dicembre 2026: rev 187 e rev 189 (main@393605c). La rev 190 è solo nell'anteprima.
+
+### Rev 191
+Due testi cambiati su richiesta del campeggio, 1° gennaio 2027, italiano e inglese.
+
+- **Strutture, "Come si prenota":** nei periodi di alta e media stagione con formula settimanale, nei periodi di bassa e bassissima stagione anche per periodi brevi. Prima: in estate a settimane; su richiesta, periodi brevi dal 4 aprile al 14 giugno e dal 1° settembre.
+- **Piazzole, "Incluso nel prezzo":** "Animazione" diventa "Animazione mini club nel periodo in cui è prevista".
+
+**Da decidere.** Il listino PDF, il calcolatore, le domande frequenti e le pagine delle singole strutture usano ancora le date (periodi brevi fino al 14 giugno e dal 1° settembre). La bassa stagione del listino è un po' più lunga: fino al 19 giugno e dal 28 agosto per i bungalow, fino al 20 giugno e dal 29 agosto per le mobile home, dal 29 agosto per i glamping. In quei giorni il calcolatore fa scegliere solo settimane intere. Domanda fatta al campeggio, in attesa di risposta.
+
+Solo anteprima: sul sito vero c'è la rev 189.

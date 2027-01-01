@@ -81,7 +81,7 @@ const PAGES = [
     mapLink: 'Guarda la mappa del camping, con tutte le piazzole numerate.',
     intro: ["Le nostre piazzole sono nel cuore della pineta. L'ombra dei pini ripara dal caldo d'estate e ti lascia uno spazio verde dove stare a contatto con la natura.", 'Ci sono zone dedicate a camper, tende e roulotte. Dicci come viaggi e ti suggeriamo noi la zona giusta.'],
     gearH: 'Incluso nel prezzo',
-    gear: [['bolt', 'Corrente 3 A'], ['shower', 'Docce calde'], ['parking', 'Parcheggio di 1 auto'], ['wifi', 'Wi-fi gratuito'], ['camper', 'Camper service'], ['star', 'Animazione'], ['pool', 'Area relax e piscina']],
+    gear: [['bolt', 'Corrente 3 A'], ['shower', 'Docce calde'], ['parking', 'Parcheggio di 1 auto'], ['wifi', 'Wi-fi gratuito'], ['camper', 'Camper service'], ['star', 'Animazione mini club nel periodo in cui è prevista'], ['pool', 'Area relax e piscina']],
     typesLabel: 'Quale scegliere', typesH: 'Con la tua <em>attrezzatura</em>, o solo di passaggio.',
     mapFocus: 'camp', mapH: 'Ogni <em>piazzola</em>, ogni servizio.',
     types: [
@@ -560,7 +560,7 @@ ${NAV(H.key)}
     </div>
     <ul class="hub-all" data-reveal>
       <li class="rv" style="--i:0">${CHK}<span><b>In tutte le strutture:</b> lenzuola incluse, aria condizionata, ombrellone e 2 lettini in spiaggia, parcheggio di 1 auto e wi-fi.</span></li>
-      <li class="rv" style="--i:1">${CHK}<span><b>Come si prenota:</b> in estate a settimane; su richiesta, periodi brevi dal 4 aprile al 14 giugno e dal 1° settembre.</span></li>
+      <li class="rv" style="--i:1">${CHK}<span><b>Come si prenota:</b> nei periodi di alta e media stagione con formula settimanale, nei periodi di bassa e bassissima stagione anche per periodi brevi.</span></li>
     </ul>
   </div>
 </section>

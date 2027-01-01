@@ -58,11 +58,11 @@ const longDay = t => fmtDay.format(t);
 const TODAY = (() => { const n = new Date(); return Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()); })();
 const FIRST = TODAY > CLOSE ? OPEN : Math.max(OPEN, TODAY);
 const CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-// Bungalow, glamping, home: dates are free, but a stay that touches 14 June to 31 August must be made of whole weeks,
-// arriving on the house's changeover day (Saturday for bungalows, Sunday for glamping and home).
-const SUMMER_FROM = D(6, 14), SUMMER_TO = D(9, 1);
+// Bungalow, glamping, home: in bassa and bassissima any arrival day and any length will do; a stay that touches media or alta
+// must be made of whole weeks, arriving on the house's changeover day (Saturday for bungalows, Sunday for glamping and home).
+// rev 192: the campsite's rule by season, so every house has its own dates; until then 14 June to 31 August for all of them
+const peakOf = list => { const p = list.filter(b => b[2] > 1); return [p[0][0], p.at(-1)[1]]; };
 const DAYNAME = { sat: 'sabato', sun: 'domenica' }, DAYNUM = { sat: 6, sun: 0 };
-const touchesSummer = (a, b) => a < SUMMER_TO && b > SUMMER_FROM;
 
 let uid = 0;
 boxes.forEach(box => {
@@ -132,10 +132,13 @@ boxes.forEach(box => {
     ? [Math.max(FIRST, WEEK_BANDS[T().bands][0][0]), WEEK_BANDS[T().bands].at(-1)[1]]
     : [Math.max(FIRST, OPEN), CLOSE];
   const changeDay = t => new Date(t).getUTCDay() === DAYNUM[T().band];
-  // bungalow, glamping, home from 14 June to 31 August: only the changeover day can start or end a stay, in whole weeks;
+  // bungalow, glamping, home in media and alta: only the changeover day can start or end a stay, in whole weeks;
   // every other day is shown disabled (rev 110, it replaces the green dot)
-  const arrivalOk = t => !weekly() || t < SUMMER_FROM || t >= SUMMER_TO || changeDay(t);
-  const stayOk = (a, b) => !weekly() || !touchesSummer(a, b) || (changeDay(a) && changeDay(b) && (b - a) % (7 * DAY) === 0);
+  const peak = () => peakOf(WEEK_BANDS[T().bands]);
+  const inPeak = t => t >= peak()[0] && t < peak()[1];
+  const touchesPeak = (a, b) => a < peak()[1] && b > peak()[0];
+  const arrivalOk = t => !weekly() || !inPeak(t) || changeDay(t);
+  const stayOk = (a, b) => !weekly() || !touchesPeak(a, b) || (changeDay(a) && changeDay(b) && (b - a) % (7 * DAY) === 0);
   const selectable = t => {
     if (!type) return false;
     const [lo, hi] = bounds();
@@ -146,20 +149,20 @@ boxes.forEach(box => {
     }
     return t < hi && arrivalOk(t);
   };
-  // why the chosen dates do not work in summer (null when they are fine)
+  // why the chosen dates do not work in media and alta (null when they are fine)
   const problem = () => {
-    if (!weekly() || from === null || to === null || !touchesSummer(from, to)) return null;
+    if (!weekly() || from === null || to === null || !touchesPeak(from, to)) return null;
     const n = (to - from) / DAY, day = DAYNAME[T().band];
-    if (!changeDay(from)) return `L'arrivo è ${longDay(from)}: dal 14 giugno al 31 agosto si arriva di ${day}.`;
-    if (!changeDay(to)) return `La partenza è ${longDay(to)}: dal 14 giugno al 31 agosto si riparte di ${day}.`;
-    if (n % 7) return `Hai scelto ${plural(n, 'notte', 'notti')}: dal 14 giugno al 31 agosto il soggiorno è di 7, 14 o 21 notti.`;
+    if (!changeDay(from)) return `L'arrivo è ${longDay(from)}: in media e alta stagione si arriva di ${day}.`;
+    if (!changeDay(to)) return `La partenza è ${longDay(to)}: in media e alta stagione si riparte di ${day}.`;
+    if (n % 7) return `Hai scelto ${plural(n, 'notte', 'notti')}: in media e alta stagione il soggiorno è di 7, 14 o 21 notti.`;
     return null;
   };
   const drawCal = () => {
     const first = Date.UTC(YEAR, view, 1), days = new Date(Date.UTC(YEAR, view + 1, 0)).getUTCDate();
     const lead = (new Date(first).getUTCDay() + 6) % 7;
-    // in summer only the changeover days can be tapped; once an arrival is chosen, the right departures get a dashed ring
-    const sugFrom = weekly() && from !== null && to === null && changeDay(from) && touchesSummer(from, from + 7 * DAY);
+    // in media and alta only the changeover days can be tapped; once an arrival is chosen, the right departures get a dashed ring
+    const sugFrom = weekly() && from !== null && to === null && changeDay(from) && touchesPeak(from, from + 7 * DAY);
     $('.cal-m').textContent = MONTHS[view] + ' ' + YEAR;
     $('.cal-prev').disabled = view <= new Date(FIRST).getUTCMonth();
     $('.cal-next').disabled = view >= new Date(CLOSE).getUTCMonth();
@@ -168,7 +171,7 @@ boxes.forEach(box => {
       const t = Date.UTC(YEAR, view, d);
       const ok = selectable(t) || t === from || t === to;   // the chosen first and last day can always be tapped again
       const inR = from !== null && t >= from && t <= (to ?? from);
-      const wk = weekly() && changeDay(t) && t >= SUMMER_FROM && t < SUMMER_TO;
+      const wk = weekly() && changeDay(t) && inPeak(t);
       const sug = sugFrom && t > from && (t - from) % (7 * DAY) === 0;
       const cls = ['cal-d', inR ? 'in' : '', t === from ? 'start' : '', t === to ? 'end' : '', sug ? 'sug' : ''].filter(Boolean).join(' ');
       html += `<button type="button" class="${cls}" data-t="${t}"${ok ? '' : ' disabled'} aria-pressed="${inR}" aria-label="${longDay(t)}${wk ? ', giorno di arrivo' : ''}">${d}</button>`;
@@ -179,7 +182,7 @@ boxes.forEach(box => {
   const help = () => {
     if (!type) return 'Prima scegli la sistemazione.';
     const step = from !== null && to === null ? 'Ora tocca il giorno di partenza.' : 'Tocca il giorno di arrivo, poi quello di partenza.';
-    if (weekly()) return `${step} Dal 14 giugno al 31 agosto si prenota a settimane, da ${DAYNAME[T().band]} a ${DAYNAME[T().band]}: gli altri giorni non si possono scegliere.`;
+    if (weekly()) return `${step} In media e alta stagione, ${span(...peak())}, si prenota a settimane, da ${DAYNAME[T().band]} a ${DAYNAME[T().band]}: gli altri giorni non si possono scegliere.`;
     return step;
   };
 
@@ -214,7 +217,7 @@ boxes.forEach(box => {
       <div class="calc-bad" role="alert">
         <p class="calc-bad-t">Rivedi le date</p>
         <p>Hai selezionato <b>da ${longDay(from)} a ${longDay(to)}</b>.</p>
-        <p>Dal 14 giugno al 31 agosto si prenota solo <b>da ${d} a ${d}</b>: scegli ${dd} per l'arrivo e ${dd} per la partenza, una, due o tre settimane dopo.</p>
+        <p>In media e alta stagione, ${span(...peak())}, si prenota solo <b>da ${d} a ${d}</b>: scegli ${dd} per l'arrivo e ${dd} per la partenza, una, due o tre settimane dopo.</p>
         <p class="calc-bad-why">Nel calendario gli altri giorni non si possono scegliere.</p>
       </div>`;
       return;
@@ -223,10 +226,10 @@ boxes.forEach(box => {
     if (weekly()) {
       const n = (to - from) / DAY;
       if (n % 7) {
-        // a short stay outside the summer: allowed, priced by the campsite
+        // a short stay in bassa or bassissima: allowed, priced by the campsite
         res.innerHTML = `
       <p class="calc-total short"><b>Su richiesta</b><small>${plural(n, 'notte', 'notti')}, soggiorno breve</small></p>
-      <p class="calc-note">Fuori dall'estate puoi restare anche pochi giorni. Il listino è a settimane: per i soggiorni brevi il prezzo te lo diamo noi.</p>
+      <p class="calc-note">In bassa e bassissima stagione puoi restare anche pochi giorni. Il listino è a settimane: per i soggiorni brevi il prezzo te lo diamo noi.</p>
       ${withCot() ? `<p class="calc-note"><span class="calc-extra">${CHECK}Lettino da campeggio aggiunto alla richiesta</span></p>` : ''}
       <a class="btn calc-ask" href="${askLink()}">Chiedi il prezzo e la disponibilità</a>`;
         hookAsk();

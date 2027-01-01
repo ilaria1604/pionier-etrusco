@@ -49,7 +49,7 @@ const table = (first, seasons, rows) => `<table class="ptable">
       </table>`;
 
 const INCL_UNIT = ['Ombrellone e 2 lettini allo stabilimento balneare', 'Pulizia iniziale e finale', 'Biancheria da letto, con cambio settimanale su richiesta', 'Acqua, luce e gas', 'Parcheggio di 1 auto', 'Wi-fi', 'Mini Club nel periodo previsto', "Accesso all'area relax"];
-const KNOW_UNIT = (day) => ['Check-in dalle 16 alle 20, check-out entro le 10', `La settimana va ${day}`, "Pulizia dell'angolo cottura € 50 all'arrivo", 'Biancheria da bagno su richiesta: 2 asciugamani € 5', "Documenti di tutti gli ospiti e saldo all'arrivo", 'Braccialetti di riconoscimento obbligatori', 'Gli animali non sono ammessi', 'Su richiesta, periodi brevi dal 4 aprile al 14 giugno e dal 1° settembre'];
+const KNOW_UNIT = (day) => ['Check-in dalle 16 alle 20, check-out entro le 10', `La settimana va ${day}`, "Pulizia dell'angolo cottura € 50 all'arrivo", 'Biancheria da bagno su richiesta: 2 asciugamani € 5', "Documenti di tutti gli ospiti e saldo all'arrivo", 'Braccialetti di riconoscimento obbligatori', 'Gli animali non sono ammessi', 'In bassa e bassissima stagione anche per periodi brevi'];
 
 const UNITS = {
   piazzole: { href: 'piazzole.html', title: 'Piazzole', img: 'assets/foto/piazzole-pineta.jpg', alt: 'Piazzole per camper sotto i pini curvi della pineta', meta: 'Camper · Roulotte · Tende', price: ['€ 9', 'a notte'] },

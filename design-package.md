@@ -1699,3 +1699,13 @@ Due testi cambiati su richiesta del campeggio, 1° gennaio 2027, italiano e ingl
 **Da decidere.** Il listino PDF, il calcolatore, le domande frequenti e le pagine delle singole strutture usano ancora le date (periodi brevi fino al 14 giugno e dal 1° settembre). La bassa stagione del listino è un po' più lunga: fino al 19 giugno e dal 28 agosto per i bungalow, fino al 20 giugno e dal 29 agosto per le mobile home, dal 29 agosto per i glamping. In quei giorni il calcolatore fa scegliere solo settimane intere. Domanda fatta al campeggio, in attesa di risposta.
 
 Solo anteprima: sul sito vero c'è la rev 189.
+
+### Rev 192
+La regola delle stagioni vale ovunque, per scelta del campeggio (chiude il punto aperto della rev 191): alta e media stagione a settimane, bassa e bassissima anche per periodi brevi. Le date fisse (4 aprile, 14 giugno, 1° settembre) non ci sono più.
+
+- **Calcolatore** (`calc.js`): il periodo a sole settimane si ricava dalle fasce di ogni struttura (`peakOf`, dalla prima alla fine dell'ultima fascia media o alta). Nel 2027: bungalow 19 giugno - 28 agosto, mobile home 20 giugno - 29 agosto, glamping 13 giugno - 29 agosto. Cambiando le fasce per il nuovo anno si aggiorna da solo, testi compresi.
+- **Testi:** nota "Periodi brevi" e domanda "Si può restare meno di una settimana?" nella home; "Da sapere" nelle pagine di bungalow, glamping e mobile home.
+- **Listino PDF:** la frase sui periodi brevi nelle due pagine delle strutture. Cambiate solo quelle due righe. Il file Excel di partenza ha ancora la frase vecchia.
+- **Home, prezzi delle piazzole:** "animazione mini club nel periodo in cui è prevista", come nella pagina Piazzole.
+
+Solo anteprima: sul sito vero c'è la rev 189.

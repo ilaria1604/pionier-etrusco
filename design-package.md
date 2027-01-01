@@ -1708,4 +1708,4 @@ La regola delle stagioni vale ovunque, per scelta del campeggio (chiude il punto
 - **Listino PDF:** la frase sui periodi brevi nelle due pagine delle strutture. Cambiate solo quelle due righe. Il file Excel di partenza ha ancora la frase vecchia.
 - **Home, prezzi delle piazzole:** "animazione mini club nel periodo in cui è prevista", come nella pagina Piazzole.
 
-Solo anteprima: sul sito vero c'è la rev 189.
+Pubblicate sul sito vero il 1° gennaio 2027, in un solo rilascio, le rev 190, 191 e 192 (main@df4008a).

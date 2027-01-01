@@ -1380,6 +1380,8 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 .foot .cookie-link{color:var(--on-night);border-bottom:1px solid rgba(243,238,231,.3)}
 .foot .cookie-link:hover{border-color:var(--accent-bright)}
 @media (max-width:560px){.cookie-box{left:10px;bottom:10px;width:calc(100% - 20px);padding:16px}}
+/* rev 190: on phones the open menu fills the screen and has its button at the foot: the cookie box steps aside, and is back when the menu closes */
+@media (max-width:720px),(max-height:500px) and (pointer:coarse){body:has(.menu.open) .cookie-box{visibility:hidden}}
 
 /* ---------- privacy page ---------- */
 .legal-page{padding:calc(var(--nav-h) + 56px) 0 90px}
